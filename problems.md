@@ -3,7 +3,7 @@ layout: page
 title: Open Problems
 permalink: /problems/
 date: 2023-05-28
-modified_date: 2023-05-29
+modified_date: 2026-12-02
 ---
 
 I've gathered some problems I haven't been able to completely resolve.  
@@ -12,7 +12,7 @@ If you decide to try these, or if you find that they've been solved in literatur
 
 ---
 
-## Problem 1
+## Problem 1 - Partially Resolved!
 
 > Suppose you have two sets $A$ and $B$ of natural numbers.  
 > Write $A \perp B$ if the sets $b_1 A \cap b_2 A$ have zero natural density, whenever $b_1, b_2$ are different elements of $B$. In other words, $A$ has nearly disjoint $B$-dilations.  
@@ -37,6 +37,14 @@ B &= \lbrace 1, p, q \rbrace \,\, \text{ when } p < q < p^2
 \end{align*}$$
 
 The general case, as well as the special case $B = \lbrace 1, p, q \rbrace$, remain open.
+
+**Update (2026-12-02)**: I found a counterexample $B$ with five elements:
+
+$$B = \lbrace 1, 3, 4, 12, 18 \rbrace$$
+
+which is pretty neat! It seems very strange that my conjectured bound should be breakable, but oh well. By the way, the lower density of $A \perp B$ in this case is maximized when $A = \lbrace x \cdot 2^i \cdot 3^j, \gcd(x, 6) = 1, (i \bmod 4) \in \lbrace 0, 1 \rbrace, j \equiv 0 \bmod 3\rbrace$, for which $\delta(A) = 36/65$, which is less than $H(B)^{-1} = 18/31$ by about $0.03$.
+
+There are many classes of $B$ which I think the bound holds for, but I don't have proofs yet - I am working on a blog post about this, with more info about this counterexample and some other cool stuff, and I'll link it here once it's up.
 
 ---
 

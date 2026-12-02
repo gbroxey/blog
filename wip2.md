@@ -47,8 +47,10 @@ This seems hard. We know we can do it when $B$ is the set of all divisors of an 
 Can we do any others this way? Sure!
 
 The easiest one I can think of is $B = \lbrace 1, 4 \rbrace$, for which we can pick
+
 $$U = \lbrace 1, 2 \rbrace \times \lbrace 16^i \mid i \geq 0 \rbrace \times \lbrace 2i+1 \mid i \geq 0 \rbrace$$
-The last set has density $\frac{1}{2}$, then [Lemma 7][density1] twice gives
+
+The last term of the product has density $\frac{1}{2}$, then [Lemma 7][density1] twice gives
 
 $$\dnat(U) = \left(1+\frac{1}{2}\right) \cdot \left(\sum_{i \geq 0} \frac{1}{16^i}\right) \cdot \frac{1}{2} = \frac{4}{5} = \left(1 + \frac{1}{4}\right)^{-1}$$
 
@@ -80,20 +82,22 @@ where it's not part of a direct factor pair?
 
 For this and other similar cases, there is a natural way of displaying these sets graphically.  
 
-Assuming $B \subseteq \lbrace 1, p, p^2, \ldots \rbrace$, we start by decomposing $\NN = V_{\text{div}} \times V_\text{rel} \times V_\text{pow}$, where
-- $V_{\text{div}}$ is the set of proper divisors of $p$
-- $V_\text{rel}$ is the set of integers relatively prime to $p$
-- $V_\text{pow}$ is the set of powers of $p$
+Assuming $B \subseteq \lbrace 1, p, p^2, \ldots \rbrace$, we start by decomposing $\NN$ as a product of three sets:
+- The set of proper divisors of $p$
+- The set of integers relatively prime to $p$
+- The set of powers of $p$
 
-This is the big idea:
+We can factor the powers of $p$ out of $\NN$ and the result is the product of the first two sets, all integers not divisible by $p$. The set of integers whose prime factors all belong to $p$ is the product of the first and third set. 
+
+Here is the big idea:
 
 > **Lemma 16.** Assume $A \perp B$ where $B$ is a finite subset of $\lbrace 1, p, p^2, \ldots \rbrace$.  
 > In this case, since $B$ is finite, assume that each $b_1 A \cap b_2 A$ is empty (see [Lemma 13][density2]).  
-> For each $v \in V_\text{div} \times V_\text{rel}$, we examine the set $W = A \cap v V_\text{pow}$.  
-> Then the condition on $A$ is equivalent to that $b_1 W \cap b_2 W$ is empty for $b_1 \neq b_2 \in B$.  
+> For each $v$ not divisible by $p$, we examine the slice $A_v := A \cap \lbrace v p^i \mid i \geq 0 \rbrace$.  
+> Then the condition on $A$ is equivalent to that $b_1 A_v \cap b_2 A_v$ is empty for all $v$ and all $b_1 \neq b_2 \in B$.  
 > It's important as well that each $v$ we can pick gives us a different slice of $A$, and that each slice we get is just some subset of an infinite geometric series. All of the slices have zero density.
 
-The behavior of $A \cap v V_\text{pow}$ is essentially independent of $v$, but when we look at prefixes of $A$ then the relative size of $v$ will play a part in determining how that prefix is filled. The nature of one specific (infinite) slice $A \cap v V_\text{pow}$ doesn't have much bearing on the density of the set $A$, but we can study how those slices look in general and get quite a bit of good information.
+The behavior of $A_v$ is essentially independent of $v$, but when we try to maximize a prefix of $A$, the relative size of $v$ will play a part in determining how that slice of the prefix is filled. The nature of one specific (infinite) slice $A_v$ doesn't have much bearing on the density of the set $A$, but we can study how those slices look in general and get quite a bit of good information.
 
 Since we are now examining parts of $A$ which are subsets of certain geometric series, we will visualize this as a sequence of squares as in the following diagram.
 
@@ -484,7 +488,7 @@ The code for this blog post is available nowhere.
 [saffari]: https://www.renyi.hu/~p_erdos/1979-10.pdf
 [abel]: https://en.wikipedia.org/wiki/Abel%27s_summation_formula
 
-[^ftnote_onedim_034]: Here $V_\text{div} \times V_\text{rel}$ has density $1/\sum p^{-k} = (1-p)/p$, and we're taking the product of that set with $\lbrace 1, p^2, p^7, p^9, \ldots \rbrace$. See [Lemma 7][density1] again if you want.
-[^2]: In the previous entries in this series, we've seen that if we have $A \times B = \NN$ such that every product $ab$ is unique (referred to by Erdős and Saffari as $A$ and $B$ being "direct factor pair"), and such that this construction is nice enough in some way, then we have $\dnat(A) = H(B)^{-1}$ exactly (see for example the analysis of $R_0 \times R_1$ in [Lemma 8 of the first post][density1], or the setup with $U$ and $V$ in [Lemma 9 of the second post][density2]). If $B$ was nicer, like $\lbrace 1, 2, 3, 6\rbrace$, then we would have an equivalently nice set $U$ so that $U \times B = \NN$ with density $H(B)^{-1}$ which would make the proof easy. Here, we should notice that $B = \lbrace 1, 2, 3 \rbrace$ does not permit such a construction. A hypothetical setup with $U \times \lbrace 1, 2, 3 \rbrace = \NN$ would force $1 \in U$, and also then $4 \in U$, but then we find it impossible to include $6 \in U$. This, in other words, is caused by the simple fact that there is no perfect tiling of a quarter plane by the L triomino.
+[^ftnote_onedim_034]: Here the set of integers not divisible by $p$ has density $1 - \frac{1}{p}$, and we're taking the product of that set with $\lbrace 1, p^2, p^7, p^9, \ldots \rbrace$. See [Lemma 7][density1] again if you want.
+[^2]: In the previous entries in this series, we've seen that if we have $A \times B = \NN$ such that every product $ab$ is unique (referred to by Erdős and Saffari as $A$ and $B$ being "direct factor pair"), and such that this construction is nice enough in some way, then we have $\dnat(A) = H(B)^{-1}$ exactly (see for example the analysis of $R_0 \times R_1$ in [Lemma 8 of the first post][density1], or the setup with $U$ and $V$ in [Lemma 9 of the second post][density2]). If $B$ was nicer, like $\lbrace 1, 2, 3, 6\rbrace$, then we would have an equivalently nice set $U$ so that $U \times B = \NN$ with density $H(B)^{-1}$ which would make the proof easy. Here, we should notice that $B = \lbrace 1, 2, 3 \rbrace$ does not permit such a construction. A hypothetical setup with $U \times \lbrace 1, 2, 3 \rbrace = \NN$ would force $1 \in U$, and also then $4 \in U$, but then we find it impossible to include $6 \in U$. This, in other words, is caused by the simple fact that there is no perfect tiling of a quarter plane by the (oriented) L triomino.
 
 ---
