@@ -80,8 +80,6 @@ Okay, but what about something like
 
 where it's not part of a direct factor pair?
 
-For this and other similar cases, there is a natural way of displaying these sets graphically.  
-
 Assuming $B \subseteq \lbrace 1, p, p^2, \ldots \rbrace$, we start by decomposing $\NN$ as a product of three sets:
 - The set of proper divisors of $p$
 - The set of integers relatively prime to $p$
@@ -105,9 +103,9 @@ Since we are now examining parts of $A$ which are subsets of certain geometric s
 
 $$A \perp \lbrace 1, p^2, p^3 \rbrace$$
 
-$$W = A \cap v V_\text{pow} = \lbrace v, v \cdot p^5, v \cdot p^9 \rbrace$$
+$$A_v = A \cap v V_\text{pow} = \lbrace v, v \cdot p^5, v \cdot p^9, \ldots\rbrace$$
 
-$$W \cap p^2 W = W \cap p^3 W = p^2 W \cap p^3 W = \emptyset$$
+$$A_v \cap p^2 A_v = A_v \cap p^3 A_v = p^2 A_v \cap p^3 A_v = \emptyset$$
 
 We see we're slotting together disconnected blobs with no overlap.  
 You should notice that in the shown configuration there is unnecessary empty space at $v \cdot p^4$, so we are able to slide everything afterwards towards the left one square and achieve a "better" packing.
@@ -119,7 +117,7 @@ You should also notice that the empty square inside the blob will never be fille
 $$\dsup(A) \leq H(\lbrace 1, p, p^2, p^3 \rbrace)^{-1} < H(\lbrace 1, p^2, p^3 \rbrace)^{-1}$$
 
 _Proof._ The intersection $A \cap pA = \frac{1}{p^2} \left(p^2A \cap p^3A\right)$ has density zero.  
-The set $\lbrace 1, p, p^2, p^3 \rbrace$ is trivial so we are done. $\proofqed$
+We have already proved the conjectured bound for the set $\lbrace 1, p, p^2, p^3 \rbrace$ and so we are done. $\proofqed$
 
 So maybe this is not quite the most interesting case ever but we'll pretend otherwise because I can only draw so many squares without going insane.
 
@@ -145,14 +143,14 @@ Notice that $B$ can actually slot into itself this time:
 <center><img src = "./images/wip2/onedim-2.svg" style="width: 80vw"/></center>
 
 But thankfully we can make sense of it, and the packing you think is optimal is indeed the best.  
-Consider these strategies to improve the slice $W = A \cap v V_{\text{pow}}$:
-- If $v p^0$ is not in $W$, just slide the entire slice down (divide it by a suitable power of $p$) until it is
-- If $v p^i$ is in $W$, and $v p^{i+1}$ and $v p^{i+2}$ aren't in $W \times B$, then replace the next smallest member of $W$ with $v p^{i+2}$
-- If $v p^i$ is in $W$, and $v p^{i+5}$ isn't in $W \times B$, then replace the next smallest member of $W$ with $v p^{i+5}$
+Consider these strategies to improve the slice $A_v$:
+- If $v p^0$ is not in $A_v$, just slide the entire slice down (divide it by a suitable power of $p$) until it is
+- If $v p^i$ is in $A_v$, and $v p^{i+1}$ and $v p^{i+2}$ aren't in $A_v \times B$, then replace the next smallest member of $A_v$ with $v p^{i+2}$
+- If $v p^i$ and $v p^{i+2}$ are in $A_v$, and $v p^{i+7}$ is not in $A_v \times B$, then slide the rest of the slice down so that it is: replace all of the members $v p^j$ with $j > i+7$ with $v p^{j-k}$ where $k$ is the smallest positive integer such that $v p^{i+7}$ shows up.
 
 First, we need to be convinced that these actions will always preserve $A \perp B$. The first one is pretty clear, but the other two are more obvious with these diagrams:
 
-TODO PICTURE
+<center><img src = "./images/wip2/improvement-134.svg" style="width: 80vw"/></center>
 
 Now, so long as I say the magic words "perform whichever action minimizes the value of the smallest integer changed in the set $A$", we obtain a set $A_{\infty}$ of possibly higher density for which none of those listed improvements are possible.  
 
