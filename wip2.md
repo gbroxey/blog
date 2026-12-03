@@ -150,7 +150,7 @@ Consider these strategies to improve the slice $A_v$:
 
 First, we need to be convinced that these actions will always preserve $A \perp B$. The first one is pretty clear, but the other two are more obvious with these diagrams:
 
-{:.text-align-center}
+{:style="text-align:center;"}
 ![improvement-134](./images/wip2/improvement-134.svg)
 <center><img src = "./images/wip2/improvement-134.svg" style="width: 80vw"/></center>
 
