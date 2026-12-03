@@ -150,6 +150,7 @@ Consider these strategies to improve the slice $A_v$:
 
 First, we need to be convinced that these actions will always preserve $A \perp B$. The first one is pretty clear, but the other two are more obvious with these diagrams:
 
+![improvement-134](./images/wip2/improvement-134.svg){:.centered}
 <center><img src = "./images/wip2/improvement-134.svg" style="width: 80vw"/></center>
 
 Now, so long as I say the magic words "perform whichever action minimizes the value of the smallest integer changed in the set $A$", we obtain a set $A_{\infty}$ of possibly higher density for which none of those listed improvements are possible.  
