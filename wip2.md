@@ -99,7 +99,7 @@ The behavior of $A_v$ is essentially independent of $v$, but when we try to maxi
 
 Since we are now examining parts of $A$ which are subsets of certain geometric series, we will visualize this as a sequence of squares as in the following diagram.
 
-![onedim-2](./images/wip2/onedim-1.svg){:style="display:block; margin-left:auto; margin-right:auto"}
+![onedim-2](./images/wip2/onedim-1.svg){:.img.centered}
 
 $$A \perp \lbrace 1, p^2, p^3 \rbrace$$
 
