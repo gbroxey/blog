@@ -80,7 +80,7 @@ Okay, but what about something like
 
 where it's not part of a direct factor pair?
 
-Assuming $B \subseteq \lbrace 1, p, p^2, \ldots \rbrace$, we start by decomposing $\NN$ as a product of three sets:
+For this case and any other $B \subseteq \lbrace 1, p, p^2, \ldots \rbrace$, we start by decomposing $\NN$ as a product of three sets:
 - The set of proper divisors of $p$
 - The set of integers relatively prime to $p$
 - The set of powers of $p$
