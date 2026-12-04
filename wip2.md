@@ -99,7 +99,7 @@ The behavior of $A_v$ is essentially independent of $v$, but when we try to maxi
 
 Since we are now examining parts of $A$ which are subsets of certain geometric series, we will visualize this as a sequence of squares as in the following diagram.
 
-![onedim-2](./images/wip2/onedim-1.svg)
+![onedim-2](./images/wip2/onedim-1.svg){:style="display:block; margin-left:auto; margin-right:auto"}
 
 $$A \perp \lbrace 1, p^2, p^3 \rbrace$$
 
@@ -150,7 +150,7 @@ Consider these strategies to improve the slice $A_v$:
 
 First, we need to be convinced that these actions will always preserve $A \perp B$. The first one is pretty clear, but the other two are more obvious with these diagrams:
 
-![improvement-134](./images/wip2/output_3.svg)\
+![improvement-134](./images/wip2/output_3.svg)
 
 Now, so long as I say the magic words "perform whichever action minimizes the value of the smallest integer changed in the set $A$", we obtain a set $A_{\infty}$ of possibly higher density for which none of those listed improvements are possible.  
 
