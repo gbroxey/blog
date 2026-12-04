@@ -107,7 +107,7 @@ $$A_v = A \cap v V_\text{pow} = \lbrace v, v \cdot p^5, v \cdot p^9, \ldots\rbra
 
 $$A_v \cap p^2 A_v = A_v \cap p^3 A_v = p^2 A_v \cap p^3 A_v = \emptyset$$
 
-We see we're slotting together disconnected blobs with no overlap.  
+We see we're slotting together these shapes with no overlap.  
 You should notice that in the shown configuration there is unnecessary empty space at $v \cdot p^4$, so we are able to slide everything afterwards towards the left one square and achieve a "better" packing.
 
 You should also notice that the empty square inside the blob will never be filled! In fact,
@@ -140,7 +140,7 @@ We're now able to deal with slightly grosser looking one-dimensional sets like
 
 Notice that $B$ can actually slot into itself this time:
 
-![onedim-2](./images/wip2/onedim-2.svg)
+![onedim-2](./images/wip2/onedim-2.svg){:.img.centered}
 
 But thankfully we can make sense of it, and the packing you think is optimal is indeed the best.  
 Consider these strategies to improve the slice $A_v$:
@@ -150,13 +150,11 @@ Consider these strategies to improve the slice $A_v$:
 
 First, we need to be convinced that these actions will always preserve $A \perp B$. The first one is pretty clear, but the other two are more obvious with these diagrams:
 
-![improvement-134](./images/wip2/output_3.svg)
+![improvement-034](./images/wip2/improvement-034.svg){:.img.centered}
 
 Now, so long as I say the magic words "perform whichever action minimizes the value of the smallest integer changed in the set $A$", we obtain a set $A_{\infty}$ of possibly higher density for which none of those listed improvements are possible.  
 
-It turns out that the improvements I listed actually totally determine $W$, which can be seen by just looking at each $v p^0, v p^1, \ldots$ in order. By the first rule, $v p^0 \in W$. Since $A \perp B$, we can't include $v p^1$, and by the second rule, we have to have $v p^2 \in W$. Together that covers everything up to $v p^6$, and then the third rule tells us $v p^7 \in W$, and so on.
-
-TODO PICTURE
+It turns out that the improvements I listed actually totally determine $A_v$, which can be seen by just looking at each $v p^0, v p^1, \ldots$ in order. By the first rule, $v p^0 \in A_v$. Since $A \perp B$, we can't include $v p^1$, so by the second rule, we have to have $v p^2 \in A_v$. Together that covers everything up to $v p^6$, and then the third rule tells us $v p^7 \in A_v$, and so on (see the bottom row of the image above).
 
 So there is a set $A$ which maximizes density, and its density is[^ftnote_onedim_034]
 
@@ -168,9 +166,9 @@ $$\frac{1 + p + p^2 + p^3 + p^4 + p^6}{1 + p + p^2 + p^3 + p^4 + p^5 + p^6} < 1$
 
 so in fact $\dsup(A) < H(B)^{-1}$ here. $\proofqed$
 
-We managed to handle this one because the shape of $B$ was decently friendly. Here's a contrived example which is worse.
+We managed to handle this one because the shape of $B$ was decently friendly. Here's a mildly more interesting example.
 
-### TODO SECTION
+### $B = \lbrace 1, p, p^5 \rbrace$
 
 ---
 
