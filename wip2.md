@@ -148,13 +148,13 @@ Consider these strategies to improve the slice $A_v$:
 - If $v p^i$ is in $A_v$, and $v p^{i+1}$ and $v p^{i+2}$ aren't in $A_v \times B$, then replace the next smallest member of $A_v$ with $v p^{i+2}$
 - If $v p^i$ and $v p^{i+2}$ are in $A_v$, and $v p^{i+7}$ is not in $A_v \times B$, then slide the rest of the slice down so that it is: replace all of the members $v p^j$ with $j > i+7$ with $v p^{j-k}$ where $k$ is the smallest positive integer such that $v p^{i+7}$ shows up.
 
-First, we need to be convinced that these actions will always preserve $A \perp B$. The first one is pretty clear, but the other two are more obvious with these diagrams:
+First, we need to be convinced that these actions will always preserve $A \perp B$. The first one is pretty clear, but the other two are more obvious with these diagrams (I have labeled them with $p^i$ instead of $v \cdot p^i$ because the text was getting a bit too small, but you get the idea):
 
 ![improvement-034](./images/wip2/improvement-034.svg){:.img.centered}
 
-Now, so long as I say the magic words "perform whichever action minimizes the value of the smallest integer changed in the set $A$", we obtain a set $A_{\infty}$ of possibly higher density for which none of those listed improvements are possible.  
+Now, so long as I say the magic words "perform the first legal improvement from the list", we obtain a set $A_{\infty}$ of possibly higher density for which none of those listed improvements are possible.  
 
-It turns out that the improvements I listed actually totally determine $A_v$, which can be seen by just looking at each $v p^0, v p^1, \ldots$ in order. By the first rule, $v p^0 \in A_v$. Since $A \perp B$, we can't include $v p^1$, so by the second rule, we have to have $v p^2 \in A_v$. Together that covers everything up to $v p^6$, and then the third rule tells us $v p^7 \in A_v$, and so on (see the bottom row of the image above).
+It turns out that the improvements I listed actually totally determine $A_v$, which can be seen by just looking at each $v p^0, v p^1, \ldots$ in order. By the first rule, $v p^0 \in A_v$. Since $A \perp B$, we can't include $v p^1$, so by the second rule, we have to have $v p^2 \in A_v$. Together that covers everything up to $v p^6$, and then the third rule tells us $v p^7 \in A_v$, and so on (see the bottom row of the image above, set $i = 0$).
 
 So there is a set $A$ which maximizes density, and its density is[^ftnote_onedim_034]
 
@@ -169,6 +169,61 @@ so in fact $\dsup(A) < H(B)^{-1}$ here. $\proofqed$
 We managed to handle this one because the shape of $B$ was decently friendly. Here's a mildly more interesting example.
 
 ### $B = \lbrace 1, p, p^5 \rbrace$
+
+First, this is what the greedy packing looks like:
+
+![greedy-015](./images/wip2/greedy-015.svg){.:img.centered}
+
+Things look pretty similar to the previous case and so it's natural to expect that we can write similar improvement rules that would prove this is optimal. Our three improvement rules from before can be modified in a natural way:
+
+- If $v p^0$ is not in $A_v$, just slide the entire slice down (divide it by a suitable power of $p$) until it is
+- If $v p^i$ is in $A_v$, and $v p^{i+2}$ and $v p^{i+3}$ aren't in $A_v \times B$, then replace the next smallest member of $A_v$ with $v p^{i+2}$
+- If $v p^i$ and $v p^{i+2}$ are in $A_v$, and $v p^{i+8}$ is not in $A_v \times B$, then slide the rest of the slice down so that it is: replace all of the members $v p^j$ with $j > i+8$ with $v p^{j-k}$ where $k$ is the smallest positive integer such that $v p^{i+8}$ shows up.
+
+Again the more interesting of these rules is the second one. You can draw the diagram to justify why that rule works yourself. The interesting thing is that these three rules don't completely determine the slice $A_v$ anymore.
+
+We can deduce $v p^0 \in A_v$, and then rule two tells us $v p^2$ or $v p^3$ is next, but we actually don't know which, because they actually both fit. Obviously it would only make sense we want the smaller one, so we suggest a rule:
+
+- If $v p^i$ is in $A_v$, and $v p^{i+3}$ is in $A_v$, then replace $v p^{i+3}$ with $v p^{i+2}$.
+
+But this rule is garbage and doesn't work, because we have no reason to believe that it is always *possible* to perform it. Indeed, it is not:
+
+![obstruction-015](./images/wip2/obstruction-015.svg){.:img.centered}
+
+I am unable to replace $v \cdot p^{i+3}$ with $v \cdot p^{i+2}$ because of the presence of $v \cdot p^{i+7}$ in $A_v \times B$. Very unfortunate.
+
+When you see this particular packing, it might be strange that anything else would even be considered, because look how nicely it covers all the squares but one! Alas, since we're eventually considering arbitrarily large prefixes of $A$, and for relatively large $v$, the slices $A_v$ only matter up to $v \cdot p^2$ or so, the "bad" packing is a bit better. But, in the long run, at the expensive of just one uncovered square, we get to cover many many more squares overall.
+
+To continue, I am going to go back to speaking very generally about *every finite B* for a quick section, derive some general results, and then we'll jump back to this case again.
+
+---
+
+## Intermezzo: General Slice-Analysis for Finite $B$
+
+In this section, $B$ is any finite set of integers, and $A \perp B$.
+
+During the previous section, it was very helpful to consider the slices $A_v$ which were subsets of certain geometric series such that each $A_v$ behaved independently from all of the other ones. We can in fact do it in general, we just need to define carefully.
+
+Let $\mathbb P_B$ be the set of prime numbers which are factors of any integer in $B$. Decompose $\mathbb N$ as a product of two sets:
+
+- The set of integers whose prime factors are all in $\mathbb P_B$
+- The set of integers not divisible by any prime in $\mathbb P_B$
+
+The second set has a natural density equal to (by [Lemma 7](density1))
+
+$$\left[\prod_{p \in \mathbb P_B} \left(1+p^{-1}+p^{-2}+\ldots\right)\right]^{-1} = \prod_{p \in \mathbb P_B} \left(1-p^{-1}\right)$$
+
+> **Lemma 19.** Assume $A \perp B$ where $B$ is finite.  
+> WLOG, each $b_1 A \cap b_2 A$ is empty (see [Lemma 13][density2]).  
+> For each $v$ not divisible by any $p$ in $\mathbb P_B$ (as defined above), we examine the slice  
+> 
+$$A_v := A \cap \left\lbrace v \prod_{p \in \mathbb P_B} p^{i_p} \mid \text{each } i_p \geq 0 \right\rbrace$$
+> 
+> Then the condition on $A$ is equivalent to that $b_1 A_v \cap b_2 A_v$ is empty for all $v$ and all $b_1 \neq b_2 \in B$.  
+
+For certain cases $B$, like $B = \lbrace 1, 4, 4^5 \rbrace$ for instance, this will give you different slices than if you set $p = 4$ in the previous sections, since $4$ is not prime. But the difference is basically immaterial because taking such $B$ as a subset of the powers of two is also fine.
+
+Now instead of thinking about improvement rules, which could potentially exist but are in general not really so useful, we are going to think about upper density by maximizing the size of specific prefixes of $A$ when $A \perp B$.
 
 ---
 
