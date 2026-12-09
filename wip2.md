@@ -172,7 +172,7 @@ We managed to handle this one because the shape of $B$ was decently friendly. He
 
 First, this is what the greedy packing looks like:
 
-![greedy-015](./images/wip2/greedy-015.svg){.:img.centered}
+![greedy-015](./images/wip2/greedy-015.svg){:.img.centered}
 
 Things look pretty similar to the previous case and so it's natural to expect that we can write similar improvement rules that would prove this is optimal. Our three improvement rules from before can be modified in a natural way:
 
@@ -188,7 +188,7 @@ We can deduce $v p^0 \in A_v$, and then rule two tells us $v p^2$ or $v p^3$ is 
 
 But this rule is garbage and doesn't work, because we have no reason to believe that it is always *possible* to perform it. Indeed, it is not:
 
-![obstruction-015](./images/wip2/obstruction-015.svg){.:img.centered}
+![obstruction-015](./images/wip2/obstruction-015.svg){:.img.centered}
 
 I am unable to replace $v \cdot p^{i+3}$ with $v \cdot p^{i+2}$ because of the presence of $v \cdot p^{i+7}$ in $A_v \times B$. Very unfortunate.
 
