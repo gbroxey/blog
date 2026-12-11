@@ -253,13 +253,13 @@ I think the easiest way to do this is to let $n_0$ be some large integer (to be 
 
 To estimate the sums over $v \leq \frac{1}{n_0+1}x$, we want to give an upper bound on the integers of the form $v \prod_{p \in \mathbb P_B} p^{i_p} \leq x$ with each $i_p \geq 0$.
 
-First, if $\prod_{p \in \mathbb P_B} p^{i_p} \leq n_0 + 1$, then any of the $v \leq \frac{1}{n_0+1}x$ would produce a product in the range we're counting. The number of choices for all the $i_p$ will be $\mathcal O_{n_0}(\log(n_0)^{|\mathbb P_B|})$, so the contribution to each sum is at most 
+First, if $\prod_{p \in \mathbb P_B} p^{i_p} \leq n_0 + 1$, then any of the $v \leq \frac{1}{n_0+1}x$ would produce a product in the range we're counting. The number of choices for all the $i_p$ will be $\mathcal O_{n_0}(\log(n_0)^{\vert\mathbb P_B\vert})$, so the contribution to each sum is at most 
 
-$$x \cdot \mathcal O_{n_0}\left(\frac{\log(n_0)^{|\mathbb P_B|}}{n_0+1}\right)$$
+$$x \cdot \mathcal O_{n_0}\left(\frac{\log(n_0)^{\vert\mathbb P_B\vert}}{n_0+1}\right)$$
 
 Next, if $\prod_{p \in \mathbb P_B} p^{i_p} > n_0+1$, then only $v \leq \frac{x}{\prod_{p \in \mathbb P_B} p^{i_p}}$ will contribute to the sums. Therefore, the total value of either of the sums we're estimating, over $v \leq \frac{1}{n_0+1}x$, is
 
-$$x \cdot \mathcal O_{n_0}\left(\frac{\log(n_0)^{|\mathbb P_B|}}{n_0+1}\right) + \sum_{\prod p^{i_p} > n_0+1} \frac{x}{\prod p^{i_p}}$$
+$$x \cdot \mathcal O_{n_0}\left(\frac{\log(n_0)^{\vert\mathbb P_B\vert}}{n_0+1}\right) + \sum_{\prod p^{i_p} > n_0+1} \frac{x}{\prod p^{i_p}}$$
 
 Since $\sum \frac{1}{\prod p^{i_p}}$ converges, the sum over $\prod p^{i_p} > n_0 + 1$ is arbitrarily small as $n_0$ gets big, I'll just replace it with $o_{n_0}(1)$. The first term above is $x \cdot o_{n_0}(1)$ as well since logs grow so slowly. Yay!
 
