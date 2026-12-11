@@ -225,7 +225,7 @@ For certain cases $B$, like $B = \lbrace 1, 4, 4^5 \rbrace$ for instance, this w
 
 Now instead of thinking about improvement rules, which could potentially exist but are in general not really so useful, we are going to think about upper density by maximizing the size of specific prefixes of $A$ when $A \perp B$.
 
-> **Lemma 20.** Consider all subsets $T$ of the set of integers whose prime factors are all in $\mathbb P_B$, such that $T \perp B$. Define $t(x)$ to be $\max T(x)$, and define $t_{\times B}(x)$ to be $\max \left[T \times B\right](x)$. 
+> **Lemma 20.** Consider all subsets $T$ of the set of integers whose prime factors are all in $\mathbb P_B$, such that $T \perp B$. Define $t(x)$ to be $\max T(x)$, and define $t_{\times B}(x)$ to be $\max \left\lbrack T \times B\right\rbrack(x)$. 
 > 
 > Whenever $A \perp B$, the upper density of $A$ is at most
 > 
@@ -236,6 +236,78 @@ $$\prod_{p \in \mathbb P_B} \left(1 - p^{-1}\right) \times \sum_{n \geq 1} \left
 $$\prod_{p \in \mathbb P_B} \left(1 - p^{-1}\right) \times \sum_{n \geq 1} \left(\frac{1}{n} - \frac{1}{n+1}\right) t_{\times B}(n)$$
 > 
 > and both of these bounds are achievable (not necessarily at the same time).
+
+_Proof._ Let's start by just showing these are upper bounds. Let $x$ be some arbitrarily large number - we will maximize $A(x)$ given $A \perp B$.
+
+As planned, examine each slice $A_v$ for each $v$ not divisible by any primes in $\mathbb P_B$. Note that
+
+$$\begin{align*}A(x) &= \sum_v A_v(x) \\ \left\lbrack A \times B \right\rbrack (x) &= \sum_v \left\lbrack A_v \times B \right\rbrack (x)\end{align*}$$
+
+since the slices are disjoint and make up $A$. Now, $A_v$ is just $v$ times some subset of the integers whose prime factors are all in $\mathbb P_B$. So $\max_A A_v(x) = t(x/v)$ and $\max_A \left\lbrack A_v \times B \right\rbrack(x) = t_{\times B}(x/v)$. Therefore, for any $A \perp B$,
+
+$$\begin{align*}A(x) &\leq \sum_v t(x/v) \\ \left\lbrack A \times B \right\rbrack(x) &\leq \sum_v t_{\times B}(x/v)\end{align*}$$
+
+To evaluate those, consider ranges of $v$ for which $x/v$ rounds down to the same integer. For $\frac{1}{2} x < v \leq x$, we have $t(x/v) = t(1)$, and for $\frac{1}{3} x < v \leq \frac{1}{2} x$, we have $t(x/v) = t(2)$, and in general when $\frac{1}{n+1} x < v \leq \frac{1}{n} x$, we have $t(x/v) = t(n)$. The same idea works with $t_{\times B}(n)$. So we need to estimate the number of $v$ in each of these ranges.
+
+I think the easiest way to do this is to let $n_0$ be some large integer (to be sent to infinity later) and analyze the sum with $\frac{1}{n_0+1}x < v \leq x$ first. For each range $\frac{1}{n+1}x < v \leq \frac{1}{n}x$ with $n \leq n_0$, the number of $v$ in that range is $\prod_{p \in \mathbb P_B} \left(1 - p^{-1}\right) \times \left(\frac{x}{n} - \frac{x}{n+1}\right) + o(x)$, by using the known density of the set of all $v$.
+
+To estimate the sums over $v \leq \frac{1}{n_0+1}x$, we want to give an upper bound on the integers of the form $v \prod_{p \in \mathbb P_B} p^{i_p} \leq x$ with each $i_p \geq 0$.
+
+First, if $\prod_{p \in \mathbb P_B} p^{i_p} \leq n_0 + 1$, then any of the $v \leq \frac{1}{n_0+1}x$ would produce a product in the range we're counting. The number of choices for all the $i_p$ will be $\mathcal O_{n_0}(\log(n_0)^{|\mathbb P_B|})$, so the contribution to each sum is at most 
+
+$$x \cdot \mathcal O_{n_0}\left(\frac{\log(n_0)^{|\mathbb P_B|}}{n_0+1}\right)$$
+
+Next, if $\prod_{p \in \mathbb P_B} p^{i_p} > n_0+1$, then only $v \leq \frac{x}{\prod_{p \in \mathbb P_B} p^{i_p}}$ will contribute to the sums. Therefore, the total value of either of the sums we're estimating, over $v \leq \frac{1}{n_0+1}x$, is
+
+$$x \cdot \mathcal O_{n_0}\left(\frac{\log(n_0)^{|\mathbb P_B|}}{n_0+1}\right) + \sum_{\prod p^{i_p} > n_0+1} \frac{x}{\prod p^{i_p}}$$
+
+Since $\sum \frac{1}{\prod p^{i_p}}$ converges, the sum over $\prod p^{i_p} > n_0 + 1$ is arbitrarily small as $n_0$ gets big, I'll just replace it with $o_{n_0}(1)$. The first term above is $x \cdot o_{n_0}(1)$ as well since logs grow so slowly. Yay!
+
+So,
+
+$$A(x) \leq x \times \prod_{p \in \mathbb P_B} \left(1 - p^{-1}\right) \times \sum_{n \leq n_0} \left(\frac{1}{n} - \frac{1}{n+1}\right)t(n) + n_0 \cdot o(x) + x \cdot o_{n_0}(1)$$
+
+Divide by $x$ and let $x \to \infty$, taking lim sup:
+
+$$\dsup(A) \leq \prod_{p \in \mathbb P_B} \left(1 - p^{-1}\right) \times \sum_{n \leq n_0} \left(\frac{1}{n} - \frac{1}{n+1}\right)t(n) + o_{n_0}(1)$$
+
+and then let $n_0 \to \infty$ to get the claimed inequality. The last few steps are identical to get the inequality for $\dsup(A \times B)$. 
+
+Okay, so how can we justify the fact that these inequalities are actually achievable for some specific infinite $A$, since we proved them by analyzing prefixes and maximizing $A(x)$? We might be troubled by the true fact that sometimes, maximizing $A(x)$ may include some integers which force $A(2x)$ (for example) to be much smaller than we otherwise would want it.
+
+We can get around this if we realize that, since we're thinking about upper density, we're satisfied if _some_ infinite sequence of prefixes roughly achieves the density we're after. There is a very easy construction to do this.
+
+Take some function $f(k)$ which grows quickly, to be chosen later. For each $k$, maximize the prefix $A(f(k))$ and throw in all of the chosen integers which satisfy $f(k-1) \times \max B < a \leq f(k)$. Check that no two of these ranges can cause issues for each other, so $A \perp B$ still. The number of elements in our chosen $A$, up to $f(k)$, is at least $\max_A A(f(k)) - f(k-1)$.
+
+In order for the prefixes up to $f(k)$ to approximately achieve our density bound, we just need $f(k-1) / f(k) \to 0$, so something like $f(k) = 2^{k^2}$ is a good choice. $\proofqed$
+
+Lemma 20 isn't actually that hard, I think the result is really intuitive, and maybe I'm overcomplicating it. I think that a problem like this deserves very careful analysis though, since the conjecture we're thinking about this whole time is ``obvious'' and yet totally resists every attempt to prove it (we'll see why later).
+
+> **Lemma 21.** Let $n_1, n_2, n_3, \ldots$ be the smallest integers with $t(n_k) = k$.  
+> Then, whenever $A \perp B$, the upper density of $A$ is at most
+> 
+$$\prod_{p \in \mathbb P_B} \left(1 - p^{-1}\right) \times \left(\frac{1}{n_1} + \frac{1}{n_2} + \frac{1}{n_3} + \ldots\right)$$
+> 
+> A similar idea works for maximizing the upper density of $A \times B$.  
+> Again the bounds are tight.
+
+_Proof._ The sum from before telescopes. $\proofqed$
+
+We can try this out on one of the trivial cases from before, say $B = \lbrace 1, p^2 \rbrace$ for instance, where $p$ is actually a prime this time:
+
+![tiling-computation-02](./images/wip2/tiling-computation-02.svg){:.img.centered}
+
+We see $n_1 = 1, n_2 = p, n_3 = p^4, n_4 = p^5$, and so on, so that the maximum upper density of $A \perp B$ in this case is
+
+$$\begin{align*}\dsup(A) &\leq \left(1-p^{-1}\right) \times \left(1 + p^{-1} + p^{-4} + p^{-5} + p^{-8} + p^{-9} + \ldots\right) \\ &= \left(1-p^{-1}\right) \times \left(1 + p^{-1}\right) \times \frac{1}{1 - p^{-4}} = \frac{1}{1+p^{-2}} = H(B)^{-1}\end{align*}$$
+
+Okay, phew, everything is working as it should.
+
+Now that we have some machinery we can return to 
+
+### $B = \lbrace 1, p, p^5 \rbrace$ (again)
+
+To compute the maximum upper density of $A \perp B$ in this case, we can calculate $t(n)$ fo
 
 
 ---
