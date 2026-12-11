@@ -281,7 +281,7 @@ Take some function $f(k)$ which grows quickly, to be chosen later. For each $k$,
 
 In order for the prefixes up to $f(k)$ to approximately achieve our density bound, we just need $f(k-1) / f(k) \to 0$, so something like $f(k) = 2^{k^2}$ is a good choice. $\proofqed$
 
-Lemma 20 isn't actually that hard, I think the result is really intuitive, and maybe I'm overcomplicating it. I think that a problem like this deserves very careful analysis though, since the conjecture we're thinking about this whole time is ``obvious'' and yet totally resists every attempt to prove it (we'll see why later).
+Lemma 20 isn't actually that hard, I think the result is really intuitive, and maybe I'm overcomplicating it. I think that a problem like this deserves very careful analysis though, since the conjecture we're thinking about this whole time is "obvious" and yet totally resists every attempt to prove it (we'll see why later).
 
 > **Lemma 21.** Let $n_1, n_2, n_3, \ldots$ be the smallest integers with $t(n_k) = k$.  
 > Then, whenever $A \perp B$, the upper density of $A$ is at most
@@ -307,8 +307,11 @@ Now that we have some machinery we can return to
 
 ### $B = \lbrace 1, p, p^5 \rbrace$ (again)
 
-To compute the maximum upper density of $A \perp B$ in this case, we can calculate $t(n)$ fo
+To compute the maximum upper density of $A \perp B$ in this case, we need to determine the behavior of $t(n)$. We expect that for small $n$, the greedy tiling will probably win, and for modestly large $n$ (probably like $n \geq p^3$ or something) the "sophisticated" tiling which starts $\lbrace 1, p^3, p^6, \ldots\rbrace$ will win. If this is in fact the case, then we would have $n_1 = 1, n_2 = p^2, n_3 = p^6, n_4 = p^9,$ and so on, and the maximum upper density of $A \perp B$ would be
 
+$$\begin{align*}\dsup(A) &\leq \left(1-p^{-1}\right) \times \left(1+p^{-2}+p^{-6}+p^{-9}+\ldots\right) \\ &= \left(1-p^{-1}\right) \times \left(\frac{1}{1-p^{-3}} - p^{-3} + p^{-2}\right) \\ &= \frac{(p-1)(p^6+p^4-p^3-p+1}{p^4(p^3-1)} \quad \stackrel{?}{<} \quad \frac{1}{1 + p^{-1} + p^{-5}}\end{align*}$$
+
+Yuck...
 
 ---
 
@@ -625,6 +628,7 @@ The code for this blog post is available nowhere.
 [abel]: https://en.wikipedia.org/wiki/Abel%27s_summation_formula
 
 [^ftnote_onedim_034]: Here the set of integers not divisible by $p$ has density $1 - \frac{1}{p}$, and we're taking the product of that set with $\lbrace 1, p^2, p^7, p^9, \ldots \rbrace$. See [Lemma 7][density1] again if you want.
+[^ftnote_onedim_check_2]: If $B$ is not one-dimensional, in other words it is not a subset of the powers of $p$, then the exact shape of the blobs we're tiling will depend on the relative sizes of the factors involved, and so the numbers $n_k$ may not always be the same powers of the same primes in the same order.
 [^2]: In the previous entries in this series, we've seen that if we have $A \times B = \NN$ such that every product $ab$ is unique (referred to by Erdős and Saffari as $A$ and $B$ being "direct factor pair"), and such that this construction is nice enough in some way, then we have $\dnat(A) = H(B)^{-1}$ exactly (see for example the analysis of $R_0 \times R_1$ in [Lemma 8 of the first post][density1], or the setup with $U$ and $V$ in [Lemma 9 of the second post][density2]). If $B$ was nicer, like $\lbrace 1, 2, 3, 6\rbrace$, then we would have an equivalently nice set $U$ so that $U \times B = \NN$ with density $H(B)^{-1}$ which would make the proof easy. Here, we should notice that $B = \lbrace 1, 2, 3 \rbrace$ does not permit such a construction. A hypothetical setup with $U \times \lbrace 1, 2, 3 \rbrace = \NN$ would force $1 \in U$, and also then $4 \in U$, but then we find it impossible to include $6 \in U$. This, in other words, is caused by the simple fact that there is no perfect tiling of a quarter plane by the (oriented) L triomino.
 
 ---
