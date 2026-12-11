@@ -225,6 +225,19 @@ For certain cases $B$, like $B = \lbrace 1, 4, 4^5 \rbrace$ for instance, this w
 
 Now instead of thinking about improvement rules, which could potentially exist but are in general not really so useful, we are going to think about upper density by maximizing the size of specific prefixes of $A$ when $A \perp B$.
 
+> **Lemma 20.** Consider all subsets $T$ of the set of integers whose prime factors are all in $\mathbb P_B$, such that $T \perp B$. Define $t(x)$ to be $\max T(x)$, and define $t_{\times B}(x)$ to be $\max \left[T \times B\right](x)$. 
+> 
+> Whenever $A \perp B$, the upper density of $A$ is at most
+> 
+$$\prod_{p \in \mathbb P_B} \left(1 - p^{-1}\right) \times \sum_{n \geq 1} \left(\frac{1}{n} - \frac{1}{n+1}\right) t(n)$$
+> 
+> and the upper density of $A \times B$ is at most
+> 
+$$\prod_{p \in \mathbb P_B} \left(1 - p^{-1}\right) \times \sum_{n \geq 1} \left(\frac{1}{n} - \frac{1}{n+1}\right) t_{\times B}(n)$$
+> 
+> and both of these bounds are achievable (not necessarily at the same time).
+
+
 ---
 
 Alright then, it's time to move onto the 
