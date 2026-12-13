@@ -330,7 +330,23 @@ I was trying for a little while to prove the lemma "if conjecture bound holds fo
 
 Anyways I still need to actually show that
 
-> **Lemma ($B = \lbrace 1, p, p^5 \rbrace$ works).** We have $n_1 = 1, n_2 = p^2,$ and $n_k = p^{3k+3}$ for $k \geq 1$.
+> **Lemma ($B = \lbrace 1, p, p^5 \rbrace$ works).** We have $n_1 = 1, n_2 = p^2,$ and $n_k = p^{3k-3}$ for $k \geq 3$.
+
+_Proof._ Suppose we are maximizing $T \subseteq \lbrace 1, p, p^2, \ldots, p^i \rbrace$ with $T \perp B$.  
+We can start with $t(p^i) \geq 1 + \lfloor i/3 \rfloor$ by using $T = \lbrace 1, p^3, p^6, \ldots \rbrace$ as before.
+
+By our replacement rules from before, we either start with $\lbrace 1, p^2 \rbrace$ or with $\lbrace 1, p^3 \rbrace$. So for $i \geq 8$ we have $t(p^i) \leq 2+t(p^{i-8})$ and $t(p^i) \leq 2+t(p^{i-6})$. The second inequality is a bit generous since the $p^3$ could interfere with some things, but we pretend it doesn't and we get an upper bound.
+
+The second inequality is clearly looser, so $t(p^i) \leq 2+t(p^{i-6})$ for $i \geq 8$.
+
+Check the following: $t(1) = 1, t(p^2) = 2,$ and $t(p^i) = 1 + \lfloor i/3 \rfloor$ for $3 \leq i \leq 8$.  
+We'll set up induction[^ftnote_ihateinduction] on $i \geq 9$ to show $t(i) = 1+\lfloor i/3 \rfloor$ there too.
+
+$$t(p^i) \leq 2 + t(p^{i-6}) = 3 + \left\lfloor \frac{i-6}{3} \right\rfloor = 1 + \left\lfloor \frac{i}{3} \right\rfloor$$
+
+Combine that with $t(p^i) \geq 1+\lfloor i/3 \rfloor$ from the start to get the equality.
+
+The values $n_k$ as claimed can be read off from the values $1, p^2, p^6, p^9, \ldots$ where $t(n)$ changes. $\proofqed$
 
 ---
 
@@ -648,6 +664,7 @@ The code for this blog post is available nowhere.
 
 [^ftnote_onedim_034]: Here the set of integers not divisible by $p$ has density $1 - \frac{1}{p}$, and we're taking the product of that set with $\lbrace 1, p^2, p^7, p^9, \ldots \rbrace$. See [Lemma 7][density1] again if you want.
 [^ftnote_onedim_check_2]: If $B$ is not one-dimensional, in other words it is not a subset of the powers of $p$, then the exact shape of the blobs we're tiling will depend on the relative sizes of the factors involved, and so the numbers $n_k$ may not always be the same powers of the same primes in the same order.
+[^ftnote_ihateinduction]: Induction is objectively the worst way to ever decide to prove a claim, because it almost never seems to give you any actual insight about why whatever thing you're proving is actually true. I'm very sorry I used it. I'm trying to replace this with a proof without induction which should not be that hard I'm just really tired thanks partly to SanguineChameleon's 20th birthday bash (my team placed 7th overall which wasn't so bad, it was a good time).
 [^2]: In the previous entries in this series, we've seen that if we have $A \times B = \NN$ such that every product $ab$ is unique (referred to by Erdős and Saffari as $A$ and $B$ being "direct factor pair"), and such that this construction is nice enough in some way, then we have $\dnat(A) = H(B)^{-1}$ exactly (see for example the analysis of $R_0 \times R_1$ in [Lemma 8 of the first post][density1], or the setup with $U$ and $V$ in [Lemma 9 of the second post][density2]). If $B$ was nicer, like $\lbrace 1, 2, 3, 6\rbrace$, then we would have an equivalently nice set $U$ so that $U \times B = \NN$ with density $H(B)^{-1}$ which would make the proof easy. Here, we should notice that $B = \lbrace 1, 2, 3 \rbrace$ does not permit such a construction. A hypothetical setup with $U \times \lbrace 1, 2, 3 \rbrace = \NN$ would force $1 \in U$, and also then $4 \in U$, but then we find it impossible to include $6 \in U$. This, in other words, is caused by the simple fact that there is no perfect tiling of a quarter plane by the (oriented) L triomino.
 
 ---
