@@ -303,15 +303,34 @@ $$\begin{align*}\dsup(A) &\leq \left(1-p^{-1}\right) \times \left(1 + p^{-1} + p
 
 Okay, phew, everything is working as it should.
 
+One more convenient lemma here:
+
+> **Lemma 22.** Suppose $m_1, m_2, \ldots, m_i$ are integer "witnesses" with $t(m_k) \geq k$ for each $k$, but each not necessarily minimal. Then there exists $A \perp B$ with upper density _at least_
+> 
+$$\dsup(A) \geq \prod_{p \in \mathbb P_B} \left(1 - p^{-1}\right) \times \left(\frac{1}{m_1} + \frac{1}{m_2} + \frac{1}{m_3} + \ldots+\frac{1}{m_i}\right)$$
+
+_Proof._ We know the bound from Lemma 21 is tight. The _minimal_ integers with $t(n_k) \geq k$ exist, and $n_k \leq m_k$, so $\frac{1}{n_k} \geq \frac{1}{m_k}$, and this produces the lower bound we want. $\proofqed$
+
 Now that we have some machinery we can return to 
 
 ### $B = \lbrace 1, p, p^5 \rbrace$ (again)
 
 To compute the maximum upper density of $A \perp B$ in this case, we need to determine the behavior of $t(n)$. We expect that for small $n$, the greedy tiling will probably win, and for modestly large $n$ (probably like $n \geq p^3$ or something) the "sophisticated" tiling which starts $\lbrace 1, p^3, p^6, \ldots\rbrace$ will win. If this is in fact the case, then we would have $n_1 = 1, n_2 = p^2, n_3 = p^6, n_4 = p^9,$ and so on, and the maximum upper density of $A \perp B$ would be
 
-$$\begin{align*}\dsup(A) &\leq \left(1-p^{-1}\right) \times \left(1+p^{-2}+p^{-6}+p^{-9}+\ldots\right) \\ &= \left(1-p^{-1}\right) \times \left(\frac{1}{1-p^{-3}} - p^{-3} + p^{-2}\right) \\ &= \frac{(p-1)(p^6+p^4-p^3-p+1}{p^4(p^3-1)} \quad \stackrel{?}{<} \quad \frac{1}{1 + p^{-1} + p^{-5}}\end{align*}$$
+$$\begin{align*}\dsup(A) &\leq \left(1-p^{-1}\right) \times \left(1+p^{-2}+p^{-6}+p^{-9}+\ldots\right) \\ &= \left(1-p^{-1}\right) \times \left(\frac{1}{1-p^{-3}} - p^{-3} + p^{-2}\right) \\ &= \frac{(p-1)(p^6+p^4-p^3-p+1)}{p^4(p^3-1)} \quad \stackrel{?}{<} \quad \frac{1}{1 + p^{-1} + p^{-5}}\end{align*}$$
 
-Yuck...
+Yuck... ok fine
+
+$$\begin{align*}\frac{(p-1)(p^6+p^4-p^3-p+1)}{p^4(p^3-1)} \times \left(1 + p^{-1} + p^{-5}\right) &= \frac{p^9 - p^5 + p^4 + p^2 - 2p + 1}{p^9} \\
+&= 1 - \frac{p^5 - p^4 - p^2 + 2p - 1}{p^9} \\
+&= 1 - \frac{(p-1)(p^4 - p + 1)}{p^9} \\
+&\leq 1 - \frac{15}{p^9}\end{align*}$$
+
+I was trying for a little while to prove the lemma "if conjecture bound holds for $p=2$ then it does for all $p$" but I think the idea I was trying to use was just completely the reverse from how it works in reality. I do think that lemma is true, but maybe just because I think the conjecture bound holds in these one dimensional cases no matter what $p$ is anyways. I don't know, if I figure it out then I'll come back and replace this section and the gross algebra above.
+
+Anyways I still need to actually show that
+
+> **Lemma ($B = \lbrace 1, p, p^5 \rbrace$ works).** We have $n_1 = 1, n_2 = p^2,$ and $n_k = p^{3k+3}$ for $k \geq 1$.
 
 ---
 
