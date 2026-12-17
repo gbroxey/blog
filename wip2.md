@@ -166,7 +166,11 @@ $$\frac{1 + p + p^2 + p^3 + p^4 + p^6}{1 + p + p^2 + p^3 + p^4 + p^5 + p^6} < 1$
 
 so in fact $\dsup(A) < H(B)^{-1}$ here. $\proofqed$
 
-We managed to handle this one because the shape of $B$ was decently friendly. Here's a mildly more interesting example.
+Okay, one silly idea left to note about this particular case.
+
+Since $A \perp \lbrace 1, p^3, p^4 \rbrace$, we also have $A \perp \lbrace 1, p \rbrace$. Notice that $1 + \frac{1}{p^3} + \frac{1}{p^4} < 1 + \frac{1}{p}$ for all $p \geq 2$ so actually this case is stupidly easy, at least when it comes to showing it satisfies Conjecture 1. It's still worthwhile to study it since we've been able to compute the exact maximum value of the upper density of $A$, and these ideas generalize.
+
+Here's a mildly more interesting example.
 
 ### $B = \lbrace 1, p, p^5 \rbrace$
 
@@ -348,6 +352,112 @@ Combine that with $t(p^i) \geq 1+\lfloor i/3 \rfloor$ from the start to get the 
 
 The values $n_k$ as claimed can be read off from the values $1, p^2, p^6, p^9, \ldots$ where $t(n)$ changes. $\proofqed$
 
+Let's just examine the numbers that pop out for $p = 2$, so $B = \lbrace 1, 2, 32 \rbrace$.
+
+If $A \perp B$, then:
+- Conjecture 1, which we have verified in this case, gives $\dsup(A) \leq H(B)^{-1} = \frac{32}{49} \approx 0.653$
+- Direct computation using the determined values $n_k$ gives $\dsup(A) \leq \frac{71}{112} \approx 0.634$, which is tight
+
+The difference between our expected bound and the real one is about $0.019$ which is really small.
+
+There's actually a third number I'm interested in computing, which is the maximum *lower* density of the set $A$ in this case. It should be at most $71/112$, but do we expect it to be the same this time around?
+
+## Diversion: Maximizing Lower Density Using Logarithmic Density
+
+You'd be forgiven for thinking I don't care about lower density at all (actually the phrase "lower density" only appears six times in the previous blog posts in this series) but you'll see that some really interesting stuff happens here. The techniques overlap enough with what I was doing before but they also have a totally weird and different flavor. Super enjoyable.
+
+As I spoiled in my section header, I'm going to introduce a new notion of density in order to make some tricks work out nicely. This is the logarithmic density, and is defined like this:
+
+$$\newcommand{\ldnat}{\mathrm \delta}
+\newcommand{\ldsup}{\overline{\mathrm \delta}}
+\newcommand{\ldinf}{\underline{\mathrm \delta}}\begin{align*}
+\ldsup(A) &= \limsup_{x \to \infty} \frac{1}{\log(x)}\sum_{n \leq x,\, n \in A} \frac{1}{n}\\
+\ldinf(A) &= \liminf_{x \to \infty} \frac{1}{\log(x)}\sum_{n \leq x,\, n \in A} \frac{1}{n}
+\end{align*}$$
+
+and obviously we define $\ldnat(A) = \ldsup(A) = \ldinf(A)$ if the limit exists.
+
+The reason for $\log(x)$ as the denominator is that it is asymptotic to $\sum_{n \leq x} \frac{1}{n}$.  
+Therefore logarithmic density is really just a weighted version of regular density.
+
+Another way to think about this is in terms of random variables, which I like a lot.  
+In the case of natural density, we're looking at uniform random variables $X$ on $\lbrace 1, 2, 3, \ldots, \lfloor x \rfloor \rbrace$, and then $\dsup(A) = \limsup_{x \to \infty} \text{Pr}(X \in A)$ for example.  
+For logarithmic density, instead of a uniform distribution, we have $\text{Pr}(X = n) \propto \frac{1}{n}$ for each $n \leq x$, so the variable is skewed more towards being smaller. This dampens the effects of oscillations in the set $A$, so (for example) the set $A$ of integers with an odd number of binary bits _does_ have a logarithmic density, equal to $1/2$ (see the first section of [Density and GCDs][density1]).
+
+One key property of logarithmic density we're going to use is the following:
+
+> **Lemma 23.** We have $\dinf(A) \leq \ldinf(A)$. Consequently, also $\dsup(A) \geq \ldsup(A)$.
+
+_Proof._ Suppose we pick any $c > 0$ so that $\dinf(A) > c$.  
+Then for all large $x$, say $x \geq x_0$, we have $A(x) \geq cx$.
+
+Now use [Abel's summation theorem][abel] to write
+
+$$\begin{align*}
+\sum_{a \leq x,\, a \in A} \frac{1}{a} &= \frac{A(x)}{x} + \int_1^x \frac{A(t)}{t^2}dt\\
+&\geq \int_{x_0}^x \frac{ct}{t^2}dt\\
+&= c\int_{x_0}^x \frac{1}{t}dt\\
+&= c \log(x) - c \log(x_0)
+\end{align*}$$
+
+and therefore we have $\ldinf(A) \geq c$. Letting $c \to \dinf(A)$ from below we have $\ldinf(A) \geq \dinf(A)$.
+
+The bound $\dsup(A) \geq \ldsup(A)$ comes from considering $A' = \NN - A$.  
+We have $\dsup(A) = 1-\dinf(A') \geq 1-\ldinf(A') = \ldsup(A)$. $\proofqed$.
+
+Logarithmic density is particularly amenable to our problem setup:
+
+> **Lemma 24.** If $A \perp B$ and $B$ is finite then $\ldsup(A) \leq H(B)^{-1}$.  
+> If $B$ is infinite then take larger and larger finite subsets of $B$ to prove the same bound.  
+> Conjecture 1 holds for logarithmic density. Yay!
+
+_Proof._ Since $B$ is finite, assume as always the $B$-dilations of $A$ are disjoint.  
+Consider this inequality, by expanding the terms in the product:
+
+$$\left(\sum_{a \leq x,\, a \in A} \frac{1}{a}\right) \times \left(\sum_{b \in B} \frac{1}{b}\right) \leq \sum_{n \leq x\max(B)} \frac{1}{n} \sim \log(x\max(B)) \sim \log(x)$$
+
+Divide by $\log(x)$ and by $H(B)$ and let $x$ go to infinity.  
+This equivalent of Conjecture 1 is literally so simple a baby could do it. $\proofqed$
+
+Now let's see how we can use this to prove some neat, nontrivial things about the lower density in this problem setup. As for the one-dimensional cases from before, the direct factors are uninteresting since they have a natural density and we know the bound holds for those anyways, and $B = \lbrace 1, p^2, p^3 \rbrace$ is uninteresting since the set $A$ which achieves the best upper density also has a natural density, so the lower density is the same.
+
+Lemma 18 (the improvement idea from earlier on this page) also shows us that $B = \lbrace 1, p^3, p^4 \rbrace$ is mostly uninteresting as well, since the best set $A$ again has a natural density.
+
+So then we go back to studying $B = \lbrace 1, p, p^5 \rbrace$ for a moment. The plan is to produce an interesting upper bound on $\ldsup(A)$ which then translates to an upper bound on $\dinf(A)$. To do so, we are going to examine the contribution to the inverse sum from each slice $A_v$. It turns out we can do this in a relatively interesting way in general, so here is a reusable lemma:
+
+> **Lemma 25.** Here, $B$ is a finite set of integers. Consider all subsets $T$ of the set of integers whose prime factors are all in $\mathbb P_B$ such that $T \perp B$ (this is the setup for Lemma 20). Define $\tau(B)$ to be $\max H(T)$, which exists. Then, if $A \perp B$,
+> 
+$$\ldsup(A) \leq \prod_{p \in \mathbb P_B} \left(1 - p^{-1} \right) \times \tau(B)$$
+
+_Proof._ Let's start by justifying to ourselves that $\tau(B)$ is always defined. Clearly $H(T)$ is bounded above by $\prod_{p \in \mathbb P_B} \left(1 - p^{-1} \right)^{-1}$, so $\sup H(T)$ exists. We can explore early prefixes $T_0 \subseteq \lbrace 1, \ldots, k \rbrace$ such that we can always extend $T_0$ to some larger set $T$ which still satisfies $T \perp B$ and such that $H(T)$ approaches $\sup H(T)$. As we make $k$ higher, we just filter out the prefixes $T_0$ which we can no longer extend to approach $\sup H(T)$. Something something axiom of choice QED.
+
+Now we just do an easy upper bound based on the slices $A_v$ (defined in the same way we did way earlier):
+
+$$\begin{align*}\sum_{a \leq x, a \in A} \frac{1}{a} &= \sum_{v \leq x} \sum_{a \leq x, a \in A_v} \frac{1}{a}\\ & \leq \sum_{vt \leq x} \frac{1}{vt}\end{align*}$$
+
+where in the last sum we're adding over $t \in A_v / v$ for each slice $v$. Notice that $A_v / v$ satisfies the requirements for a set $T$ in Lemma 25, and so 
+
+$$\sum_{a \leq x, a \in A} \frac{1}{a} \leq \sum_{v \leq x} \frac{1}{v} \tau(B) \sim \prod_{p \in \mathbb P_B}\left(1 - p^{-1}\right) \times \tau(B) \times \log(x)$$
+
+due to the fact that the set of all $v$ for our slices has known natural density which therefore equals its logarithmic density. Divide by $\log(x)$ and send $x$ to infinity. $\proofqed$
+
+So, if we can work out $\tau(B)$ for the sets $B$ we're interested in, we get potentially nice upper bounds on $\dinf(A)$, which is exciting! Here's the first cool result of that type.
+
+> **Lemma.** For $B = \lbrace 1, p, p^5 \rbrace$, we have 
+> 
+$$\tau(B) = \frac{p^8 + p^6}{p^8 - 1}$$
+> 
+> and so if $A \perp B$, then
+> 
+$$\dinf(A) \leq \ldsup(A) \leq \frac{p^8 - p^7 + p^6 - p^5}{p^8 - 1}.$$
+> 
+> For $p = 2$, we get $\dinf(A) \leq \frac{32}{51} \approx 0.627$, compared to the tight bound $\dsup(A) \leq \frac{71}{112} \approx 0.634$ from earlier, and the loose bound $\dsup(A) \leq \frac{32}{49} \approx 0.653$ from Conjecture 1.
+
+_Proof._ lol
+
+
+
+
 ---
 
 Alright then, it's time to move onto the 
@@ -408,55 +518,7 @@ This section is dedicated to providing a proof that, if $S \perp \lbrace 1, 2, 3
 
 To do so, we need to introduce the concept of logarithmic density (exciting!!).
 
-$$\newcommand{\ldnat}{\mathrm \delta}
-\newcommand{\ldsup}{\overline{\mathrm \delta}}
-\newcommand{\ldinf}{\underline{\mathrm \delta}}\begin{align*}
-\ldsup(A) &= \limsup_{x \to \infty} \frac{1}{\log(x)}\sum_{n \leq x,\, n \in A} \frac{1}{n}\\
-\ldinf(A) &= \liminf_{x \to \infty} \frac{1}{\log(x)}\sum_{n \leq x,\, n \in A} \frac{1}{n}
-\end{align*}$$
-
-and obviously we define $\ldnat(A) = \ldsup(A) = \ldinf(A)$ if the limit exists.
-
-The reason for $\log(x)$ as the denominator is that it is asymptotic to $\sum_{n \leq x} \frac{1}{n}$.  
-Therefore logarithmic density is really just a weighted version of regular density.
-
-Another way to think about this is in terms of random variables, which I like a lot.  
-In the case of natural density, we're looking at uniform random variables $X$ on $\lbrace 1, 2, 3, \ldots, \lfloor x \rfloor \rbrace$, and then $\dsup(A) = \limsup_{x \to \infty} \text{Pr}(X \in A)$ for example.  
-For logarithmic density, instead of a uniform distribution, we have $\text{Pr}(X = n) \propto \frac{1}{n}$ for each $n \leq x$, so the variable is skewed more towards being smaller. This dampens the effects of oscillations in the set $A$, so (for example) the set $A$ of integers with an odd number of binary bits _does_ have a logarithmic density, equal to $1/2$ (see the first section of [Density and GCDs][density1]).
-
-One key property of logarithmic density we're going to use is the following:
-
-> **Lemma TODO.** We have $\dinf(A) \leq \ldinf(A)$. Consequently, also $\dsup(A) \geq \ldsup(A)$.
-
-_Proof._ Suppose we pick any $c > 0$ so that $\dinf(A) > c$.  
-Then for all large $x$, say $x \geq x_0$, we have $A(x) \geq cx$.
-
-Now use [Abel's summation theorem][abel] to write
-
-$$\begin{align*}
-\sum_{a \leq x,\, a \in A} \frac{1}{a} &= \frac{A(x)}{x} + \int_1^x \frac{A(t)}{t^2}dt\\
-&\geq \int_{x_0}^x \frac{ct}{t^2}dt\\
-&= c\int_{x_0}^x \frac{1}{t}dt\\
-&= c \log(x) - c \log(x_0)
-\end{align*}$$
-
-and therefore we have $\ldinf(A) \geq c$. Letting $c \to \dinf(A)$ from below we have $\ldinf(A) \geq \dinf(A)$.
-
-The bound $\dsup(A) \geq \ldsup(A)$ comes from considering $A' = \NN - A$.  
-We have $\dsup(A) = 1-\dinf(A') \geq 1-\ldinf(A') = \ldsup(A)$. $\proofqed$.
-
-Logarithmic density is particularly amenable to our problem setup:
-
-> **Lemma TODO.** If $A \perp B$ and $B$ is finite then $\ldsup(A) \leq H(B)^{-1}$.  
-> If $B$ is infinite then take larger and larger finite subsets of $B$ to prove the same bound.  
-> Conjecture 1 holds for logarithmic density. Yay!
-
-_Proof._ Since $B$ is finite, assume as always the $B$-dilations of $A$ are disjoint.  
-Consider this inequality, by expanding the terms in the product:
-
-$$\left(\sum_{a \leq x,\, a \in A} \frac{1}{a}\right) \times \left(\sum_{b \in B} \frac{1}{b}\right) \leq \sum_{n \leq x\max(B)} \frac{1}{n} \sim \log(x\max(B)) \sim \log(x)$$
-
-Divide by $\log(x)$ and by $H(B)$ and let $x$ go to infinity. Neat! $\proofqed$
+(cut content)
 
 But we can do *more*:
 
