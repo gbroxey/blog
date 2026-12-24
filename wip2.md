@@ -129,11 +129,11 @@ Instead of that observation, it is slightly more interesting to consider the who
 > Also, if $A_n \perp B$ for all $n$, then $A_\infty \perp B$ as well.  
 > It is useful to note that in all of the cases with finite $B$, we assume disjoint $B$-dilations, and we will aim to preserve this for all $A_n$, and if we succeed, we would have $\dsup(A_0 \times B) \leq \dsup(A_\infty \times B)$ and $\dinf(A_0 \times B) \leq \dinf(A_\infty \times B)$.
 
-_Proof._ It is always true that $|A_0 \cap [k]| \leq |A_\infty \cap [k]|$.  
+_Proof._ It is always true that $\lvert A_0 \cap [k] \rvert \leq \lvert A_\infty \cap [k] \rvert$.  
 Divide by $k$ and do lim sup or inf to get the inequalities.  
 $A_\infty \perp B$ is true because if $b_1 A_\infty \cap b_2 A_\infty$ were nonempty, then the same would be true of $A_n$ where $n$ is taken large enough so that a long enough prefix of $A_n$ matches $A_\infty$.  
 
-As for the last bit, $A_\infty$ has disjoint $B$-dilations (same reason as previous sentence) and so $|(A_0 \times B) \cap [k]| \leq |(A_\infty \times B) \cap [k]|$, and again just divide by $k$ and do lim sup or inf. $\proofqed$
+As for the last bit, $A_\infty$ has disjoint $B$-dilations (same reason as previous sentence) and so $\lvert (A_0 \times B) \cap [k] \rvert \leq \lvert (A_\infty \times B) \cap [k] \rvert$, and again just divide by $k$ and do lim sup or inf. $\proofqed$
 
 This gives us a pretty natural and intuitive result, which is that if we are intending for some set $A \perp B$ to maximize (natural, upper, lower) density, then we should not waste any space. If you can replace some integer in $A$ with some smaller integer, you should, and you can do this infinitely many times until you've obtained a new set $A$ for which doing so is no longer possible, and the density can only have increased. Neat.
 
