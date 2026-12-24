@@ -22,6 +22,8 @@ $$\overline{\text{d}}(A) \leq \left(\sum \frac{1}{b}\right)^{-1}$$
 
 See the following posts for context: [1](/blog/2023/04/13/density-gcds.html) [2](/blog/2023/04/18/dilations-primes.html)
 
+Also see [this new table of data](/blog/problems/density-results/) related to this problem.
+
 The first post basically proves it for nice $B$ for which there exist $A$ such that the dilations $bA$ are disjoint and such that $A \times B = \mathbb N$. Erdős and Saffari call these "direct factors".  
 This case extends to $B = \mathbb N$ by a limiting argument.
 
