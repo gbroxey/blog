@@ -3,6 +3,7 @@ layout: page
 title: Open Problems / Problem 1 Data
 permalink: /problems/density-results/
 date: 2026-12-23
+classes: wide
 ---
 
 This is a table of data related to my density problem [(see Problem 1)](/blog/problems/).$\newcommand{\NN}{\mathbb N}
