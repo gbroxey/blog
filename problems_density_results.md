@@ -25,11 +25,12 @@ Also note that $\max \dinf(A) = \max \ldinf(A) = \max \ldsup(A)$ (this will be e
 | $B$ | $H(B)^{-1}$ | | $\max \dsup(A)$ | $\max \dinf(A)$ | Notes |
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | Any $B$ | | | $\leq H(B)^{-1}$ | See [Lemma 5][density1]. Bound is frequently loose. |
-| [Direct factors][saffari] of $\NN$ | | $H(B)^{-1}$ | $=$ | $H(B)^{-1}$ | Proof by info at link + [Lemma 9][density1]. This case also includes $B$ being the set of divisors of some integer, sets of integers relatively prime to some integer, sets of all powers of some integer, etc. |
+| [Direct factors][saffari] of $\NN$ | $H(B)^{-1}$ | $=$ | $H(B)^{-1}$ | Proof by info at link + [Lemma 9][density1]. This case also includes $B$ being the set of divisors of some integer, sets of integers relatively prime to some integer, sets of all powers of some integer, etc. |
 | Pairwise coprime and $H(B) = \infty$ | $0$ | $=$ | $0$ | $0$ | See [Theorem 1][density2]. Includes $B = \PP$. |
 | $\lbrace 1, p^2, p^3 \rbrace$ for any $p$ | | $>$ | $\left(1 + p^{-1} + p^{-2} + p^{-3}\right)^{-1}$ | Same as $\dsup$ | Somewhat trivial. Also notice $A \perp B$ also implies $A \perp \lbrace 1, p \rbrace$ which gives a better bound than $H(B)^{-1}$ already. | 
 | $\lbrace 1, 4, 8 \rbrace$ | $\frac{8}{11} \approx 0.72$ | $>$ | $\frac{8}{15} \approx 0.53$ | Same as $\dsup$ | Above case, $p = 2$ |
 | $\lbrace 1, p^3, p^4 \rbrace$ | | $>$ | $\frac{p^4(p^2-1)(p-1)}{p^7-1}$ | Same as $\dsup$ | See section just under [Lemma 18][density3] (which is also relevant). |
+| $\lbrace 1, 8, 16 \rbrace$ | $\frac{16}{19} \approx 0.84$ | $>$ | $\frac{48}{127} \approx 0.38$ | Same as $\dsup$ | Above case, $p = 2$ |
 
 
 
