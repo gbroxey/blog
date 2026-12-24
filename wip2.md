@@ -126,11 +126,14 @@ Instead of that observation, it is slightly more interesting to consider the who
 > **Lemma 18 (Improvement).** Suppose $A_0$ is a set of natural numbers, and for each $n \geq 1$ the set $A_n$ is identical to $A_{n-1}$ except for making one element smaller (that means removing an element and adding some smaller natural number which was not already in $A_{n-1}$).
 > If this sequence is finite then obviously $A_0$ and $A_n$ differ by at most $n$ elements, so they have the same upper and lower density. But, if the sequence is infinite, then we can define $A_\infty$ pretty easily, since each prefix $A_n \cap [k]$ can only change a finite number of times. Just say $k \in A_\infty$ iff $k$ is a member of all but finitely many of the $A_n$.  
 > In this case, $\dsup(A_0) \leq \dsup(A_\infty)$ and $\dinf(A_0) \leq \dinf(A_\infty)$.  
-> Also, if $A_n \perp B$ for all $n$, then $A_\infty \perp B$ as well.
+> Also, if $A_n \perp B$ for all $n$, then $A_\infty \perp B$ as well.  
+> It is useful to note that in all of the cases with finite $B$, we assume disjoint $B$-dilations, and we will aim to preserve this for all $A_n$, and if we succeed, we would have $\dsup(A_0 \times B) \leq \dsup(A_\infty \times B)$ and $\dinf(A_0 \times B) \leq \dinf(A_\infty \times B)$.
 
 _Proof._ It is always true that $|A_0 \cap [k]| \leq |A_\infty \cap [k]|$.  
 Divide by $k$ and do lim sup or inf to get the inequalities.  
-The last bit is true because if $b_1 A_\infty \cap b_2 A_\infty$ were nonempty, then the same would be true of $A_n$ where $n$ is taken large enough so that a long enough prefix of $A_n$ matches $A_\infty$.  $\proofqed$
+$A_\infty \perp B$ is true because if $b_1 A_\infty \cap b_2 A_\infty$ were nonempty, then the same would be true of $A_n$ where $n$ is taken large enough so that a long enough prefix of $A_n$ matches $A_\infty$.  
+
+As for the last bit, $A_\infty$ has disjoint $B$-dilations (same reason as previous sentence) and so $|(A_0 \times B) \cap [k]| \leq |(A_\infty \times B) \cap [k]|$, and again just divide by $k$ and do lim sup or inf. $\proofqed$
 
 This gives us a pretty natural and intuitive result, which is that if we are intending for some set $A \perp B$ to maximize (natural, upper, lower) density, then we should not waste any space. If you can replace some integer in $A$ with some smaller integer, you should, and you can do this infinitely many times until you've obtained a new set $A$ for which doing so is no longer possible, and the density can only have increased. Neat.
 
@@ -166,6 +169,12 @@ $$\frac{1 + p + p^2 + p^3 + p^4 + p^6}{1 + p + p^2 + p^3 + p^4 + p^5 + p^6} < 1$
 
 so in fact $\dsup(A) < H(B)^{-1}$ here. $\proofqed$
 
+By the way, that massive fraction is in fact the maximum of $\dinf(A \times B)$ and $\dsup(A \times B)$, since our improvement rules also maximize those for free. It could have been written this way:
+
+$$1 - \frac{p^{-1}}{1 + p^{-1} + p^{-2} + p^{-3} + p^{-4} + p^{-5} + p^{-6}}$$
+
+which emphasizes the _relative density_ of $A \times B$ over integers whose number of $p$ factors are between $7k$ and $7k+6$ for each $k \geq 0$. As you can see in the images above, in each such set of integers, everything except for $v \cdot p^{7k+1}$ gets covered. We'll return to similar ideas later.
+
 Okay, one silly idea left to note about this particular case.
 
 Since $A \perp \lbrace 1, p^3, p^4 \rbrace$, we also have $A \perp \lbrace 1, p \rbrace$. Notice that $1 + \frac{1}{p^3} + \frac{1}{p^4} < 1 + \frac{1}{p}$ for all $p \geq 2$ so actually this case is stupidly easy, at least when it comes to showing it satisfies Conjecture 1. It's still worthwhile to study it since we've been able to compute the exact maximum value of the upper density of $A$, and these ideas generalize.
@@ -190,7 +199,8 @@ We can deduce $v p^0 \in A_v$, and then rule two tells us $v p^2$ or $v p^3$ is 
 
 - If $v p^i$ is in $A_v$, and $v p^{i+3}$ is in $A_v$, then replace $v p^{i+3}$ with $v p^{i+2}$.
 
-But this rule is garbage and doesn't work, because we have no reason to believe that it is always *possible* to perform it. Indeed, it is not:
+But this rule is garbage and doesn't work, because we have no reason to believe that it is always *possible* to perform it.  
+Indeed, it is not:
 
 ![obstruction-015](./images/wip2/obstruction-015.svg){:.img.centered}
 
@@ -315,7 +325,20 @@ $$\dsup(A) \geq \prod_{p \in \mathbb P_B} \left(1 - p^{-1}\right) \times \left(\
 
 _Proof._ We know the bound from Lemma 21 is tight. The _minimal_ integers with $t(n_k) \geq k$ exist, and $n_k \leq m_k$, so $\frac{1}{n_k} \geq \frac{1}{m_k}$, and this produces the lower bound we want. $\proofqed$
 
-Now that we have some machinery we can return to 
+There is an unbelievably cute consequence of the previous lemmas, and I like it so much I'm going to upgrade it to a Theorem[^ftnote_theorem]. Here it is:
+
+> **Theorem 2.** If $B$ is finite, and there is some $A \perp B$ such that $\dsup(A \times B) = 1$, then there is also some $A' \perp B$ such that $A' \times B = \NN$. In other words, every integer is represented as a product $ab$ exactly once (this is called a direct factor pair in the literature, if you forgot).
+
+_Proof._ Since we're considering $A \times B$ for a moment, let $n_1, n_2, n_3, \ldots$ be the smallest integers with $t_{\times B}(n_k) = k$. The set $\lbrace n_1, n_2, n_3, \ldots \rbrace$ will be some subset of the products of powers of primes in $\mathbb P_B$. If $\dsup(A \times B) = 1$ for some $A$, then this cannot be a proper subset, since the sum of inverses of all possible products of powers of primes is just going to be $\prod_{p \in \mathbb P_B} \left(1 - p^{-1} \right)^{-1}$. If $\sum n_k^{-1}$ is less than this, then Lemma 21 says
+
+$$\begin{align*}\dsup(A \times B) &\leq \prod_{p \in \mathbb P_B} \left(1 - p^{-1}\right) \times \left(\frac{1}{n_1} + \frac{1}{n_2} + \frac{1}{n_3} + \ldots\right)\\
+&< \prod_{p \in \mathbb P_B} \left(1 - p^{-1}\right) \prod_{p \in \mathbb P_B} \left(1 - p^{-1}\right)^{-1} = 1\end{align*}$$
+
+which contradicts $\dsup(A \times B) = 1$. $\proofqed$
+
+It is very natural if you keep in mind the mechanisms behind this. If any particular slices (in some range according to the size of the prefix considered) fail to cover the integers perfectly, then there will be some nonzero deficit that does not asymptotically depend on the size of the prefix, so the density of $A \times B$ is limited. Still, very cute result I think.
+
+Anyway, now that we have some machinery we can return to 
 
 ### $B = \lbrace 1, p, p^5 \rbrace$ (again)
 
@@ -352,6 +375,28 @@ Combine that with $t(p^i) \geq 1+\lfloor i/3 \rfloor$ from the start to get the 
 
 The values $n_k$ as claimed can be read off from the values $1, p^2, p^6, p^9, \ldots$ where $t(n)$ changes. $\proofqed$
 
+It is even easier to maximize $\dsup(A \times B)$ in this case.
+
+> **Lemma.** This time, $n_k$ are the smallest integers with $t_{\times B}(n_k) = k$. Then $n_k = p^{k-1}$ for $k \leq 4$, and $n_k = p^k$ for $k > 4$. Therefore, if $A \perp B$, then  
+> 
+$$\dsup(A \times B) \leq 1 - p^{-4} + p^{-5}$$
+> 
+> and that bound is tight.
+
+_Proof._ See from our pictures from earlier (which I am copying here just so you don't need to scroll all the way back up again) that we can cover all the integers $1, p, p^2, p^3$, but there is no way to cover all of $1, p, p^2, p^3, p^4$, so $t_{\times B}(p^4) = 4$ still. We can cover at least $k$ of the powers up to $p^k$ for every $k > 4$ using the asymptotically optimal packing.
+
+![greedy-015](./images/wip2/greedy-015.svg){:.img.centered}
+
+![obstruction-015](./images/wip2/obstruction-015.svg){:.img.centered}
+
+Therefore
+
+$$\begin{align*}\dsup(A \times B) &\leq \left(1 - p^{-1}\right) \times \left(1 + p^{-1} + p^{-2} + p^{-3} + p^{-5} + p^{-6} + \ldots\right)\\
+&\leq \left(1 - p^{-1}\right) \times \left(\frac{1}{1-p^{-1}} - p^{-4}\right)\\
+&\leq 1 - p^{-4} + p^{-5}\end{align*}$$
+
+The bound is tight because it was produced by Lemma 21. $\proofqed$
+
 Let's just examine the numbers that pop out for $p = 2$, so $B = \lbrace 1, 2, 32 \rbrace$.
 
 If $A \perp B$, then:
@@ -360,7 +405,9 @@ If $A \perp B$, then:
 
 The difference between our expected bound and the real one is about $0.019$ which is really small.
 
-There's actually a third number I'm interested in computing, which is the maximum *lower* density of the set $A$ in this case. It should be at most $71/112$, but do we expect it to be the same this time around?
+Our computation just above also gives us $\dsup(A \times B) \leq \frac{31}{32} \approx 0.97$.
+
+There are actually two more numbers I'm interested in computing, which are the maximum *lower* density of the sets $A$ and $A \times B$ in this case. They should be at most $71/112$ and $31/32$, but do we expect it to be the same this time around?
 
 ## Diversion: Maximizing Lower Density Using Logarithmic Density
 
@@ -428,10 +475,16 @@ So then we go back to studying $B = \lbrace 1, p, p^5 \rbrace$ for a moment. The
 > **Lemma 25.** Here, $B$ is a finite set of integers. Consider all subsets $T$ of the set of integers whose prime factors are all in $\mathbb P_B$ such that $T \perp B$ (this is the setup for Lemma 20). Define $\tau(B)$ to be $\max H(T)$, which exists. Then, if $A \perp B$,
 > 
 $$\ldsup(A) \leq \prod_{p \in \mathbb P_B} \left(1 - p^{-1} \right) \times \tau(B)$$
+> 
+> Also, 
+> 
+$$\ldsup(A \times B) \leq \prod_{p \in \mathbb P_B} \left(1 - p^{-1} \right) \times \tau(B) \times H(B)$$
+> 
+> Both of these are achieved by some $A$ which has a natural density, which makes the second inequality a little nicer since for such $A$ with $A \perp B$, we know $A \times B$ also has a natural density equal to $\dnat(A) H(B)$ (see [Lemma 7][density1]).
 
 _Proof._ Let's start by justifying to ourselves that $\tau(B)$ is always defined. Clearly $H(T)$ is bounded above by $\prod_{p \in \mathbb P_B} \left(1 - p^{-1} \right)^{-1}$, so $\sup H(T)$ exists. We can explore early prefixes $T_0 \subseteq \lbrace 1, \ldots, k \rbrace$ such that we can always extend $T_0$ to some larger set $T$ which still satisfies $T \perp B$ and such that $H(T)$ approaches $\sup H(T)$. As we make $k$ higher, we just filter out the prefixes $T_0$ which we can no longer extend to approach $\sup H(T)$. Something something axiom of choice QED.
 
-Now we just do an easy upper bound based on the slices $A_v$ (defined in the same way we did way earlier):
+For $\ldsup(A)$, just do an easy upper bound based on the slices $A_v$ (defined in the same way we did way earlier):
 
 $$\begin{align*}\sum_{a \leq x, a \in A} \frac{1}{a} &= \sum_{v \leq x} \sum_{a \leq x, a \in A_v} \frac{1}{a}\\ & \leq \sum_{vt \leq x} \frac{1}{vt}\end{align*}$$
 
@@ -439,7 +492,11 @@ where in the last sum we're adding over $t \in A_v / v$ for each slice $v$. Noti
 
 $$\sum_{a \leq x, a \in A} \frac{1}{a} \leq \sum_{v \leq x} \frac{1}{v} \tau(B) \sim \prod_{p \in \mathbb P_B}\left(1 - p^{-1}\right) \times \tau(B) \times \log(x)$$
 
-due to the fact that the set of all $v$ for our slices has known natural density which therefore equals its logarithmic density. Divide by $\log(x)$ and send $x$ to infinity. $\proofqed$
+due to the fact that the set of all $v$ for our slices has known natural density which therefore equals its logarithmic density. Divide by $\log(x)$ and send $x$ to infinity. 
+
+The inequality for $\ldsup(A \times B)$ follows from an easy version of [Lemma 6][density1] for logarithmic upper density (try verifying it yourself). 
+
+Both inequalities are achievable by taking whichever $T$ is such that $H(T) = \tau(B)$ and setting $A$ equal to the product of $T$ with the set of integers relatively prime to everything in $B$. $\proofqed$
 
 So, if we can work out $\tau(B)$ for the sets $B$ we're interested in, we get potentially nice upper bounds on $\dinf(A)$, which is exciting! Here's the first cool result of that type.
 
@@ -459,13 +516,16 @@ $$\tau(B) = \frac{p^8 + p^6}{p^8 - 1}$$
 > 
 > and so if $A \perp B$, then
 > 
-$$\dinf(A) \leq \ldsup(A) \leq \frac{p^8 - p^7 + p^6 - p^5}{p^8 - 1}.$$
+$$\dinf(A) \leq \ldsup(A) \leq \frac{p^5}{p^5+p^4+p+1}$$
 > 
-> For $p = 2$, we get $\dinf(A) \leq \frac{32}{51} \approx 0.627$, compared to the tight bound $\dsup(A) \leq \frac{71}{112} \approx 0.634$ from earlier, and the loose bound $\dsup(A) \leq \frac{32}{49} \approx 0.653$ from Conjecture 1.
+> and
+> 
+$$\dinf(A \times B) \leq \ldsup(A \times B) \leq 1 - \frac{p}{p^5+p^4+p+1}$$
+> 
+> For $p = 2$, we get $\dinf(A) \leq \frac{32}{51} \approx 0.627$, compared to the tight bound $\dsup(A) \leq \frac{71}{112} \approx 0.634$ from earlier, and the loose bound $\dsup(A) \leq \frac{32}{49} \approx 0.653$ from Conjecture 1.  
+> We also get $\dinf(A \times B) \leq \frac{49}{51} \approx 0.96$.
 
 _Proof._ See the greedy construction from our drawings earlier. $\proofqed$
-
-
 
 
 
@@ -739,6 +799,7 @@ The code for this blog post is available nowhere.
 [^ftnote_onedim_034]: Here the set of integers not divisible by $p$ has density $1 - \frac{1}{p}$, and we're taking the product of that set with $\lbrace 1, p^2, p^7, p^9, \ldots \rbrace$. See [Lemma 7][density1] again if you want.
 [^ftnote_onedim_check_2]: If $B$ is not one-dimensional, in other words it is not a subset of the powers of $p$, then the exact shape of the blobs we're tiling will depend on the relative sizes of the factors involved, and so the numbers $n_k$ may not always be the same powers of the same primes in the same order.
 [^ftnote_ihateinduction]: Induction is objectively the worst way to ever decide to prove a claim, because it almost never seems to give you any actual insight about why whatever thing you're proving is actually true. I'm very sorry I used it. I'm trying to replace this with a proof without induction which should not be that hard I'm just really tired thanks partly to SanguineChameleon's 20th birthday bash (my team placed 7th overall which wasn't so bad, it was a good time).
+[^ftnote_theorem]: I realize actually I haven't felt strongly that many of my things need to be theorems. I mean that's pretty clear since I'm up to 26 Lemmas or something in this series and only two Theorems after this one. I actually went and checked, in the first blog post in this series, I said something about "definitions that will make our theorems look nicer" and then proceeded to not give a single theorem the entire time, only Lemmas.
 [^2]: In the previous entries in this series, we've seen that if we have $A \times B = \NN$ such that every product $ab$ is unique (referred to by Erdős and Saffari as $A$ and $B$ being "direct factor pair"), and such that this construction is nice enough in some way, then we have $\dnat(A) = H(B)^{-1}$ exactly (see for example the analysis of $R_0 \times R_1$ in [Lemma 8 of the first post][density1], or the setup with $U$ and $V$ in [Lemma 9 of the second post][density2]). If $B$ was nicer, like $\lbrace 1, 2, 3, 6\rbrace$, then we would have an equivalently nice set $U$ so that $U \times B = \NN$ with density $H(B)^{-1}$ which would make the proof easy. Here, we should notice that $B = \lbrace 1, 2, 3 \rbrace$ does not permit such a construction. A hypothetical setup with $U \times \lbrace 1, 2, 3 \rbrace = \NN$ would force $1 \in U$, and also then $4 \in U$, but then we find it impossible to include $6 \in U$. This, in other words, is caused by the simple fact that there is no perfect tiling of a quarter plane by the (oriented) L triomino.
 
 ---
