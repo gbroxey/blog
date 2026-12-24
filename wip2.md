@@ -325,11 +325,13 @@ $$\dsup(A) \geq \prod_{p \in \mathbb P_B} \left(1 - p^{-1}\right) \times \left(\
 
 _Proof._ We know the bound from Lemma 21 is tight. The _minimal_ integers with $t(n_k) \geq k$ exist, and $n_k \leq m_k$, so $\frac{1}{n_k} \geq \frac{1}{m_k}$, and this produces the lower bound we want. $\proofqed$
 
-There is an unbelievably cute consequence of the previous lemmas, and I like it so much I'm going to upgrade it to a Theorem[^ftnote_theorem]. Here it is:
+There is an unbelievably cute consequence of the previous lemmas, and I like it so much I'm going to upgrade it to a Theorem[^ftnote_theorem].  
+Here it is:
 
 > **Theorem 2.** If $B$ is finite, and there is some $A \perp B$ such that $\dsup(A \times B) = 1$, then there is also some $A' \perp B$ such that $A' \times B = \NN$. In other words, every integer is represented as a product $ab$ exactly once (this is called a direct factor pair in the literature, if you forgot).
 
-_Proof._ Since we're considering $A \times B$ for a moment, let $n_1, n_2, n_3, \ldots$ be the smallest integers with $t_{\times B}(n_k) = k$. The set $\lbrace n_1, n_2, n_3, \ldots \rbrace$ will be some subset of the products of powers of primes in $\mathbb P_B$. If $\dsup(A \times B) = 1$ for some $A$, then this cannot be a proper subset, since the sum of inverses of all possible products of powers of primes is just going to be $\prod_{p \in \mathbb P_B} \left(1 - p^{-1} \right)^{-1}$. If $\sum n_k^{-1}$ is less than this, then Lemma 21 says
+_Proof._ Since we're considering $A \times B$ for a moment, let $n_1, n_2, n_3, \ldots$ be the smallest integers with $t_{\times B}(n_k) = k$. The set $\lbrace n_1, n_2, n_3, \ldots \rbrace$ will be some subset of the products of powers of primes in $\mathbb P_B$. If $\dsup(A \times B) = 1$ for some $A$, then this cannot be a proper subset, since the sum of inverses of all possible products of powers of primes is just going to be $\prod_{p \in \mathbb P_B} \left(1 - p^{-1} \right)^{-1}$.  
+If $\sum n_k^{-1}$ is less than this, then Lemma 21 says
 
 $$\begin{align*}\dsup(A \times B) &\leq \prod_{p \in \mathbb P_B} \left(1 - p^{-1}\right) \times \left(\frac{1}{n_1} + \frac{1}{n_2} + \frac{1}{n_3} + \ldots\right)\\
 &< \prod_{p \in \mathbb P_B} \left(1 - p^{-1}\right) \prod_{p \in \mathbb P_B} \left(1 - p^{-1}\right)^{-1} = 1\end{align*}$$

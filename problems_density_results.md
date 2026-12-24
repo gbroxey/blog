@@ -21,7 +21,7 @@ I will update it as I figure stuff out.$\newcommand{\NN}{\mathbb N}
 
 Below, $A$ is a set of naturals, $B$ is a set of naturals described in the table, and $A \perp B$. Sometimes I'll leave the $H(B)^{-1}$ column empty, since you can just calculate it from $B$ directly, and it's only interesting to look at in specific cases. I've included a column to compare $H(B)^{-1}$ and $\max \dsup(A)$ as well, just in case you're curious. The whole point of [Conjecture 1][density1] is that I expected $\geq$ in every case, but it is not actually so simple.
 
-Also note that $\max \dinf(A) = \max \ldinf(A) = \max \ldsup(A)$ (this will be established in the blog post I am working on currently, available [here](/blog/wip2.html) while WIP).
+Also note that $\max \dinf(A) = \max \ldinf(A) = \max \ldsup(A)$ (see [Lemma 25][density3]).
 
 | $B$ | $H(B)^{-1}$ | | $\max \dsup(A)$ | $\max \dinf(A)$ | Notes |
 | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -42,12 +42,13 @@ Here is another table, this time with statistics on $A \times B$ which can also 
 | $B$ | $\max \dsup(A \times B)$ | $\max \dinf(A \times B)$ | Notes |
 | :---: | :---: | :---: | :---: |
 | [Direct factors][saffari] of $\NN$ | $1$ | $1$ | $A \times B = \NN$ by definition... |
-| $\displaystyle \lbrace 1, p^2, p^3 \rbrace$ for any $p$ | $\displaystyle \frac{p^3+p+1}{p^3+p^2+p+1}$ | Same as $\dsup$ | [Somewhat trivial][density3].| 
+| $\displaystyle \lbrace 1, p^2, p^3 \rbrace$ for any $p$ | $\displaystyle 1 - \frac{p^2}{p^3+p^2+p+1}$ | Same as $\dsup$ | [Somewhat trivial][density3].| 
 | $\displaystyle \lbrace 1, 4, 8 \rbrace$ | $\displaystyle \frac{11}{15} \approx 0.73$ | Same as $\dsup$ | Above case, $p = 2$ |
 | $\displaystyle \lbrace 1, p^3, p^4 \rbrace$ | $\displaystyle \frac{(p^4+p+1)(p^2-1)(p-1)}{p^7-1}$ | Same as $\dsup$ | This one and the ones above are optimized by the same $A$ which maximizes $\dsup(A)$ and $\dinf(A)$. |
 | $\displaystyle \lbrace 1, 8, 16 \rbrace$ | $\displaystyle \frac{57}{127} \approx 0.45$ | Same as $\dsup$ | Above case, $p = 2$ |
 | $\lbrace 1, p, p^5 \rbrace$ | $\displaystyle 1 - p^{-4} + p^{-5}$ | $\displaystyle 1 - \frac{p}{p^5+p^4+p+1}$ | See the section after [Theorem 2][density3]. |
 | $\lbrace 1, 2, 32 \rbrace$ | $\displaystyle \frac{31}{32} \approx 0.968$ | $\displaystyle \frac{49}{51} \approx 0.961$ | Above case, $p = 2$ |
+| $\lbrace 1, 2, 3 \rbrace$ | $\approx 0.922$ | $\displaystyle \frac{11}{12} \approx 0.917$ | The value $\dsup(A \times B)$ here is my favorite constant. It is a rational number with a huge denominator. Try and work it out yourself :) |
 
 I'll plug in the rest once I've calculated the numbers.
 
