@@ -21,6 +21,12 @@ Below, $A$ is a set of naturals, $B$ is a set of naturals described in the table
 
 Also note that $\max \dinf(A) = \max \ldinf(A) = \max \ldsup(A)$ (this will be established in the blog post I am working on currently, available [here](/blog/wip2.html) while WIP).
 
-| $B$ | $H(B)^{-1}$ | $\max \dinf(A)$ | $\max \dsup(A)$ |
-| :---: | :---: | :---: | :---: |
-| $x$ | $y$ | $z$ | $w$ |
+| $B$ | $H(B)^{-1}$ | $\max \dinf(A)$ | $\max \dsup(A)$ | Notes |
+| :---: | :---: | :---: | :---: | :---: |
+| Any $B$ | | $\leq H(B)^{-1}$ | | See [Lemma 5][density1]. Bound is frequently loose. |
+| [Direct factors][saffari] of $\NN$ | | $H(B)^{-1}$ | $H(B)^{-1}$ | Proof by info at link + [Lemma 9][density1]|
+
+
+[density1]: /blog/2023/04/13/density-gcds.html
+[density2]: /blog/2023/04/18/dilations-primes.html
+[saffari]: https://www.renyi.hu/~p_erdos/1979-10.pdf
