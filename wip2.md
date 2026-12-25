@@ -688,6 +688,7 @@ Success! Conjecture 1 holds here. Probably you agree with me that this proof is 
 That being said, by computing all $n_k \leq 2^{32}$, we obtain the following interval:
 
 $$\frac{626821099753399}{1218719480020992}\leq \max \dsup(A) \leq \frac{5641395144193769}{10968475320188928}$$
+
 $$0.5143276\ldots \leq \max \dsup(A) \leq 0.5143281\ldots$$
 
 The fraction with smallest denominator in this range is $\frac{700}{1361}$, but it would be totally crazy if that were actually the real value. I have basically no reason at all to suspect that $\max \dsup(A)$ here is not irrational. I will probably try to do a more detailed study of this particular value later, but we have more flavorful fish to fry.
@@ -700,21 +701,21 @@ Last data point for now: $\max \dsup(A \times B) \approx 0.922$, but its real id
 
 The best way that I have found to prove the desired result relies on the following idea.
 
-> **Lemma ??.** If $S \cup T = \NN$ then $\dsup(A) \leq \dsup(A \cap S) + \dsup(A \cap T)$.
+> **Lemma 27.** If $S_1 \cup S_2 = \NN$ then $\dsup(A) \leq \dsup(A \cap S_1) + \dsup(A \cap S_2)$.
 
 _Proof._ This is a consequence of subadditivity of lim sup (see [Lemma 2](density1)). $\proofqed$
 
-> **Lemma ??.** If $S_1 \cup S_2 \cup \ldots = \NN$, and $\lim_{n \to \infty} \dsup(S_{n+1} \cup S_{n+2} \cup \ldots) = 0$, then
+> **Lemma 28.** If $S_1 \cup S_2 \cup \ldots = \NN$, and $\lim_{n \to \infty} \dsup(S_{n+1} \cup S_{n+2} \cup \ldots) = 0$, then
 >
 $$\dsup(A) \leq \sum_{k \geq 1} \dsup(A \cap S_k)$$
 
 _Proof._ This is intuitive but actually seems subtle so I am going to give it real thought.  
-Lemma 18 can be extended to families $S_1, S_2, \ldots, S_n$ without thinking by just applying it $n-1$ times.  
+Lemma 27 can be extended to families $S_1, S_2, \ldots, S_n$ without thinking by just applying it $n-1$ times.  
 Now notice that
 
 $$\NN - (S_1 \cup S_2 \cup \ldots \cup S_n) \subseteq S_{n+1} \cup S_{n+2} \cup \ldots$$
 
-so that by Lemma 18, we have
+so that by Lemma 27, we have
 
 $$\dsup(A) \leq \sum_{k \leq n} \dsup(A \cap S_k) + \dsup(S_{k+1} \cup S_{k+2} \cup \ldots)$$
 
@@ -730,35 +731,35 @@ $$\dsup(A) \leq \sum_{k \geq 1} \frac{\dsup(A \cap S_k)}{\dnat(S_k)} \cdot \dnat
 
 The conceptual reason for this may be clear.
 
-The quantity $\frac{\dsup(A \cap S_k)}{\dnat(S_k)}$ can be interpreted as the relative density of $A$ in $S_k$.  
-The strategy for the following proof is to select $S_k$ as a nice partition of $\NN$ (so that $\sum \dnat(S_k) = 1$).  
-We also want the relative density of $A$ in $S_k$ to be at most $\delta \leq \frac{6}{11}$, at which point
+The quantity $\dsup(A \cap S_k) / \dnat(S_k)$ can be interpreted as the relative upper density of $A$ in $S_k$.  
+The strategy for the following proof is to select $S_k$ as a nice partition of $\NN$ such that $\sum \dnat(S_k) = 1$, and such that the relative density of $A$ in $S_k$ to be at most $\frac{6}{11}$, at which point
 
-$$\dsup(A) \leq \sum_{k \geq 1} \frac{\dsup(A \cap S_k)}{\dnat(S_k)} \cdot \dnat(S_k) \leq \sum_{k \geq 1} \delta \cdot \dnat(S_k) = \delta \cdot \sum_{k \leq 1} \dnat(S_k) = \delta \leq \frac{6}{11}$$
+$$\dsup(A) \leq \sum_{k \geq 1} \frac{\dsup(A \cap S_k)}{\dnat(S_k)} \cdot \dnat(S_k) \leq \sum_{k \geq 1} \frac{6}{11} \dnat(S_k) = \frac{6}{11}$$
 
 The problem of choosing the family of sets $S_k$ is now our focus.
 
-It happens that the structure of these sets can be very regular.
+It happens that some very pleasant sets will do the trick.
 
-> **Lemma ??.** Suppose $S, T_1, T_2$ are sets such that $S \perp T_1$, $S \perp T_2$, and such that $\dnat(S) > 0$ exists. Then
+> **Lemma 29.** Suppose $V, X, Y$ are sets such that $V \perp X$, $V \perp Y$, and such that $\dnat(V) > 0$ exists. Then
 > 
-$$\frac{\dnat(S \times T_1)}{\dnat(S \times T_2)} = \frac{\dnat(S) H(T_1)}{\dnat(S) H(T_2)} = \frac{H(T_1)}{H(T_2)}$$
+$$\frac{\dnat(V \times Y)}{\dnat(V \times X)} = \frac{\dnat(V) H(Y)}{\dnat(V) H(X)} = \frac{H(Y)}{H(X)}$$
 
-_Proof._ The fact that $\dnat(S \times T_1)$ and $\dnat(S \times T_2)$ exist is guaranteed by [Lemma 7][density1].  
-The rest is just calculation using Lemma 7. $\proofqed$
+_Proof._ Everything works by [Lemma 7][density1]. $\proofqed$
 
+We are going to let $V$ be the set of integers not divisible by $2, 3$, partition the set $\lbrace 2^i 3^j \mid i, j \geq 0 \rbrace$ into some nice sections $X_1, X_2, X_3, \ldots$ and then partition $\NN$ as $S_i = V \times X_i$ for Lemma 28.
 
+In this particular instance, the shapes we'll make are so simple that our improvement rules (Lemma 18) will work on them again, which means that the $A$ which maximizes $\dsup(A \cap S_i) / \dnat(S_i)$ can be of the form $V \times Y$ for some $Y \subseteq X_i$, and then we can compute the relative density as $H(Y) / H(X_i)$.
 
-bla bla more connective text
+The most useful shapes which are also the easiest to analyze are the ones of the form $X_i = \lbrace k, 2k, 3k \rbrace$. Here is the rule:
 
-The most obvious choice for a set in this family would look like $\lbrace 1, 2, 3 \rbrace$. Aside from the fact that this has zero density (which we'll ignore for a second), the densest looking subset $A$ of $\lbrace 1, 2, 3 \rbrace$, such that $A, 2A, 3A$ are disjoint, is $A = \lbrace 1 \rbrace$ or something. None of that means anything until we actually realize that we should include all of the different possible factors other than $2$ or $3$.
+> Suppose $A$ is a subset of $S_i = V \times \lbrace k, 2k, 3k \rbrace$.  
+> For each $v \in V$, if $vk$ is not in $A$ and either of $2vk, 3vk$ are in $A$, then replace them with $vk$. If none of $vk, 2vk, 3vk$ are in $A$ then add in $vk$.
 
-A set in this family then looks like $\lbrace 1, 2, 3 \rbrace \times \lbrace k \mid \gcd(k, 6) = 1 \rbrace$.  
-The densest subset $A$ of this set, again with $A, 2A, 3A$ disjoint, is $\lbrace 1 \rbrace \times \lbrace k \mid \gcd(k, 6) = 1 \rbrace = \lbrace k \mid \gcd(k, 6) = 1 \rbrace$.  
-This subset has relative density $\frac{1}{1 + \frac{1}{2} + \frac{1}{3}} = \frac{6}{11}$. Looks good!
+This clearly maintains $A \subseteq V \times \lbrace k, 2k, 3k \rbrace$ as well as $A \perp \lbrace 1, 2, 3 \rbrace$. Even better, it totally determines that $A = V \times \lbrace k \rbrace = kV$, so that (with Lemma 29)
 
-Unfortunately, we are unable to create a partition of $\NN$ using sets of this shape.
+$$\max \frac{\dsup(A \cap S_i)}{\dnat(S_i)} = \frac{H(\lbrace k \rbrace)}{H(\lbrace k, 2k, 3k \rbrace)} = \frac{6}{11}$$
 
+TODO LAST PART
 
 
 #### Lower Density
