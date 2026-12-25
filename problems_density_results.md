@@ -53,8 +53,6 @@ Here is another table, this time with statistics on $A \times B$ which can also 
 I'll plug in the rest once I've calculated the numbers.
 
 <!-- 
-| $\lbrace 1, 2, 32 \rbrace$ | $\frac{32}{49} \approx 0.653$ | $>$ | $\frac{71}{112} \approx 0.634$ | $\frac{32}{51} \approx 0.627$ | Above case, $p = 2$. The comparison of $32/49$ and $32/51$ is cute. |
-| $\lbrace 1, 2, 3 \rbrace$ | $\frac{6}{11} \approx 0.55$ | $>$ | $0.5143278\ldots$ | $\frac{1}{2}$ | Constant for $\dsup$ suspected to be irrational, computed by finding all $n_k \leq 2^{28}$ with a computer (see [Lemma 21][density3]). For lower density, see [Lemma 25][density3] and TODO. | 
 | $\lbrace 1, 3, 4, 12, 18 \rbrace$ | $\frac{18}{31} \approx 0.5806$ | $<$ | $0.581\ldots$ | | Found by a bad computer program. Haven't written about this one yet. First counterexample to Conjecture 1. | -->
 
 

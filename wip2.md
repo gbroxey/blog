@@ -529,22 +529,206 @@ $$\dinf(A \times B) \leq \ldsup(A \times B) \leq 1 - \frac{p}{p^5+p^4+p+1}$$
 
 _Proof._ See the greedy construction from our drawings earlier. $\proofqed$
 
+---
 
+## Computer Exploration of One-Dimensional Case
+
+I'll probably write some stuff here. TODO TODO TODO
 
 
 ---
 
 Alright then, it's time to move onto the 
 
-## "Two-Dimensional" Case
+# "Two-Dimensional" Case
 
 You can probably guess what's coming here, which is that we're now going to be looking at subsets of $\lbrace p^i q^j \rbrace$ for suitable $p, q$. This is obviously already incredibly general, so we'll start with just $p = 2$ and $q = 3$ and think for a bit about what we can do there.
 
-### $B = \lbrace 1, 2, 3\rbrace$
+## $B = \lbrace 1, 2, 3\rbrace$
 
-Here we have $H(B) = 11/6$, and so we need to prove $\dsup(A) \leq 6/11$.
+Here we have $H(B) = 11/6$, and so we need to prove $\dsup(A) \leq 6/11$. We have developed many ideas that apply here (Lemma 20 and 21 for upper density, Lemma 25 for logarithmic and lower density) but I want to start somewhere else first.
 
-The first thing to notice is that thanks to [Lemma 13][density2], we can reduce the study of the case $A \perp \lbrace 1, 2, 3\rbrace$ to the case $A, 2A, 3A$ disjoint. From here on we'll assume this stronger condition. This is perhaps the most interesting finite case we've looked at so far, and so we're going to be examining it in more detail. We'll start by investigating the lower density of $A$ (which up until now we have ignored as less interesting of an idea).
+This was one of the first cases I studied by hand a long time ago, so I want to go through some of the attempts I had made to show $\dsup(A) \leq 6/11$. I think that most attempts at a proof for this case (without using brute computer calculation) will fall slightly short of the desired bound. It's strange how elusive it seems to be, even though the maximum $\dsup(A)$ is smaller than $6/11$ by a decent margin. I am going to invite you to try and prove $\dsup(A) \leq 6/11$ yourself before you read the next section. Good luck!
+
+### Upper Density
+
+Remember that [Lemma 13][density2] lets us assume $A, 2A, 3A$ are pairwise disjoint.
+
+---
+
+**Failed Attempt 1**
+
+A first attempt can be made by using the counting function $A(x) = \left\vert A \cap [x]\right\vert$.
+
+Write $R = A \times B$, so that $R(x) = A(x) + A(x/2) + A(x/3)$.
+
+We'll start with the bound $R(x) - R(x/2) \leq \frac{x}{2} + 1$. Expanding the function,
+
+$$\begin{align*}
+R(x) - R(x/2) &\leq \frac{x}{2} + 1\\
+A(x) + A\left(\frac{x}{2}\right) + A\left(\frac{x}{3}\right) - A\left(\frac{x}{2}\right) - A\left(\frac{x}{4}\right) - A\left(\frac{x}{6}\right) &\leq \frac{x}{2} + 1
+\end{align*}$$
+
+Since $\frac x3 > \frac x4$, the term $A(x/3) - A(x/4)$ is nonnegative and can be removed from the left hand side:
+
+$$A(x) - A\left(\frac{x}{6}\right) \leq \frac{x}{2} + 1$$
+
+Now substituting $x/6$:
+
+$$A\left(\frac{x}{6}\right) - A\left(\frac{x}{6^2}\right) \leq \frac{x}{2 \cdot 6} + 1$$
+
+And then substituting $x/6$ again, and so on, until $x/6^n < 1$, we obtain
+
+$$\begin{align*}
+A(x) &= \left\lbrack A(x) - A\left(\frac x6\right)\right\rbrack + \left\lbrack A\left(\frac x6\right) - A\left(\frac{x}{6^2}\right)\right\rbrack + \ldots + \left\lbrack A\left(\frac{x}{6^{n-1}}\right) - A\left(\frac{x}{6^n}\right)\right\rbrack\\
+&\leq \left\lbrack \frac{x}{2} + 1\right\rbrack + \left\lbrack \frac{x}{2 \cdot 6} + 1\right\rbrack + \left\lbrack \frac{x}{2 \cdot 6^2} + 1\right\rbrack + \ldots + \left\lbrack \frac{x}{2 \cdot 6^{n-1}} + 1\right\rbrack\\
+&\leq n + \left(\sum_{k \geq 0} \frac{1}{2 \cdot 6^k}\right)x\\
+&\leq n + \frac{3}{5}x
+\end{align*}$$
+
+We only needed to simplify a geometric series to get this result. We have $n = O(\log(x))$, so
+
+$$A(x) \leq \frac{3}{5}x + O(\log(x))$$
+
+Thus immediately $\dsup(A) \leq \frac{3}{5} = 0.6$, which is better than $2/3$ (from $A \perp \lbrace 1, 2 \rbrace$) but worse than $6/11 = 0.54\ldots$ which still is out of reach. Maybe there's some way to modify this telescoping method to get a tighter bound. Clearly there was some loss when we threw out $A(x/3) - A(x/4)$.
+
+---
+
+**Failed Attempt 2**
+
+If we feel particularly inspired by [Lemma 9][density1], which proved a bunch of nice cases before, we can try and use some similar idea. As a reminder, if we have some $U \times B = \NN$, then $\dsup(A) \leq \dsup(U)$. Here, $B$ is not a direct factor of $\NN$, but we can still get a nice bound if $U \times B$ ALMOST covers $\NN$. 
+
+We can let $U$ be the member of the direct factor pair with $\lbrace 1, 2, 3, 6 \rbrace$, so $U$ is the set of all integers who have an even number of factors of $2$ and an even number of factors of $3$. Then $\dnat(U) = 1/2$, and $\dnat(U \times B) = 11/12$.
+
+Then, if $A \perp B$, we can measure $A \cap (U \times B)$ and $A \cap (U \times B)'$ separately - the latter has upper density at most $1/12$, which is not so bad, and the former has density at most $1/2$. The logic here is the same as in Lemma 9, so you should give it a try. We know upper density is subadditive so $\dsup(A) \leq \frac{1}{2} + \frac{1}{12} = \frac{7}{12} \approx 0.58$, which is a small improvement over our last attempt.
+
+This line of thinking also makes me ask this potentially interesting question:
+
+> **Question.** If $A \times B = \NN$, what are the minimum values of $\dinf(A)$ and $\dsup(A)$?
+<!-- TODO future link where I actually consider this -->
+
+Don't worry, I'm not going to write about it in this article, it's going to be long enough without it. It could be an interesting followup though.
+
+---
+
+**Successful Attempt 1**
+
+Here we're just going to go ahead and use Lemma 20/21.
+
+In this case and in other two-dimensional cases, where $B$ is a subset of some two parameter geometric progression $\lbrace p^i q^j \rbrace$, we will be displaying the slices $A_v := A \cap \lbrace v p^i q^j \mid i, j \geq 0 \rbrace$ as the infinite positive quadrant of a grid like this:
+
+![blank-slice-2d](./images/wip2/blank-slice-2d.svg){:.img.centered}
+
+Of course, we have a specific case to examine, which will be more interesting to look at. So here's a possible random slice for $B = \lbrace 1, 2, 3 \rbrace$ (and I'm also leaving off the factors $v$ since we don't really care about them for Lemma 20/21):
+
+![random-123-blobs](./images/wip2/random-123-blobs.svg){:.img.centered}
+
+You can definitely see a few places where we can obvious make some improvements, for example replacing $18$ with $9$, potentially replacing $972$ with $486$ (though we can't really see what's going on up there).
+
+Hopefully this depiction is super clear - for this particular slice, we would have $A_v = \lbrace v, 4v, 18v, 24v, 32v, 81v, \ldots \rbrace$, where $v$ would be some integer not divisible by $2$ or $3$. Visually, it seems clear that we should be able to do a pretty good job slotting these shapes together. 
+
+It's not a bad question, then, to ask what happens when we try using the greedy algorithm here.
+
+![greedy-123-blobs](./images/wip2/greedy-123-blobs.svg){:.img.centered}
+
+Uh... okay, clearly not as good of a packing as I was hoping.  
+Whatever, let's at least prove it.
+
+> **Lemma.** If the members of the set $A$ are chosen greedily, and $A \perp \lbrace 1, 2, 3 \rbrace$, then $A$ consists of all $v \cdot 2^{i} 3^{j}$ where $i, j$ are even and $v$ is not divisible by $2$ or $3$.
+
+_Proof._ Search the sequence $A = \lbrace 1, 4, 5, 7, 9, 11, \ldots \rbrace$ on OEIS (it's one of mine, A339690). Don't read the details too carefully yet, or you'll spoil a nice surprise for later :) 
+
+Suppose we have proven that $A \cap \lbrack n \rbrack$ is full of the desired elements, and let $n+1$ be written in the form $v \cdot 2^i 3^j$ for $i, j \geq 0$ and $v$ not divisible by $2, 3$. Suppose that $i, j$ are not both even, we will show that $n+1$ cannot be included in the set $A$.
+
+If $i$ is odd and $j$ is even, then $v \cdot 2^{i-1}3^j$ is already an element of $A$, and so $n+1$ is twice an element of $A$ and cannot be added to the set. A similar idea works if $i$ is even and $j$ is odd.
+
+If $i, j$ are both odd, then $2^{i+1} 3^{j-1}k = \frac{2}{3}(n+1) \leq n$ is an element of $A$.  
+Then $2A$ would contain $2(n+1) = 2^{i+1} 3^j k$ and $3A$ would contain $3 \cdot 2^{i+1}3^{j-1}k = 2^{i+1} 3^j k$.  
+In this case, $2A$ and $3A$ are not disjoint.
+
+So $n+1 = 2^i 3^j k$ can only be included in $A$ if $i, j$ are both even. 
+
+We can always include integers for which $i, j$ are both even during this greedy construction, so the lemma is proved. $\proofqed$
+
+If you read Failed Attempt 2 (you did, right?) then you'll recognize that this is actually the set $U$. So, greedy algorithm gives $\dsup(A) = 1/2$ and $\dsup(A \times B) = 11/12$.
+
+
+---
+
+To compute the actual maximum of $\dsup(A)$, we need to be looking at some specific values $t(x), t_{\times B}(x)$ and the subsets $T$ of the powers of $2, 3$ which correspond to them. It turns out we don't have to look very far before we can find an improvement over the greedy algorithm:
+
+![first-improvement-123](./images/wip2/first-improvement-123.svg){:.img.centered}
+
+Note that this is only an improvement in the number of members of $T$, not in the number of members of $T \times B$. The left configuration covers five out of six cells with two members $T = \lbrace 1, 4, \ldots \rbrace$, and the right configuration covers a different five cells but this time with three members $T = \lbrace 1, 6, 8, \ldots \rbrace$. That means $t(8) = 3$ instead of $2$, but $t_{\times B}(8) = 5$ which is the same as in the greedy solution.
+
+
+
+---
+
+**Final / Best Attempt**
+
+The best way that I have found to prove the desired result relies on the following idea.
+
+> **Lemma ??.** If $S \cup T = \NN$ then $\dsup(A) \leq \dsup(A \cap S) + \dsup(A \cap T)$.
+
+_Proof._ This is a consequence of subadditivity of lim sup (see [Lemma 2](density1)). $\proofqed$
+
+> **Lemma ??.** If $S_1 \cup S_2 \cup \ldots = \NN$, and $\lim_{n \to \infty} \dsup(S_{n+1} \cup S_{n+2} \cup \ldots) = 0$, then
+>
+$$\dsup(A) \leq \sum_{k \geq 1} \dsup(A \cap S_k)$$
+
+_Proof._ This is intuitive but actually seems subtle so I am going to give it real thought.  
+Lemma 18 can be extended to families $S_1, S_2, \ldots, S_n$ without thinking by just applying it $n-1$ times.  
+Now notice that
+
+$$\NN - (S_1 \cup S_2 \cup \ldots \cup S_n) \subseteq S_{n+1} \cup S_{n+2} \cup \ldots$$
+
+so that by Lemma 18, we have
+
+$$\dsup(A) \leq \sum_{k \leq n} \dsup(A \cap S_k) + \dsup(S_{k+1} \cup S_{k+2} \cup \ldots)$$
+
+If any partial sum for a given $n$ exceeds $1$ then we are trivially done. Otherwise it is bounded, and by monotonicity the sum converges to some constant $c = \sum_{k \geq 1} \dsup(A \cap S_k)$. We then have
+
+$$\dsup(A) \leq c + \dsup(S_{k+1} \cup S_{k+2} \cup \ldots) \to c$$
+
+and therefore that $\dsup(A) \leq \sum_{k \geq 1} \dsup(A \cap S_k)$ as desired. $\proofqed$
+
+We will rewrite the inequality as follows when all $\dnat(S_k)$ exist:
+
+$$\dsup(A) \leq \sum_{k \geq 1} \frac{\dsup(A \cap S_k)}{\dnat(S_k)} \cdot \dnat(S_k)$$
+
+The conceptual reason for this may be clear.
+
+The quantity $\frac{\dsup(A \cap S_k)}{\dnat(S_k)}$ can be interpreted as the relative density of $A$ in $S_k$.  
+The strategy for the following proof is to select $S_k$ as a nice partition of $\NN$ (so that $\sum \dnat(S_k) = 1$).  
+We also want the relative density of $A$ in $S_k$ to be at most $\delta \leq \frac{6}{11}$, at which point
+
+$$\dsup(A) \leq \sum_{k \geq 1} \frac{\dsup(A \cap S_k)}{\dnat(S_k)} \cdot \dnat(S_k) \leq \sum_{k \geq 1} \delta \cdot \dnat(S_k) = \delta \cdot \sum_{k \leq 1} \dnat(S_k) = \delta \leq \frac{6}{11}$$
+
+The problem of choosing the family of sets $S_k$ is now our focus.
+
+It happens that the structure of these sets can be very regular.
+
+> **Lemma ??.** Suppose $S, T_1, T_2$ are sets such that $S \perp T_1$, $S \perp T_2$, and such that $\dnat(S) > 0$ exists. Then
+> 
+$$\frac{\dnat(S \times T_1)}{\dnat(S \times T_2)} = \frac{\dnat(S) H(T_1)}{\dnat(S) H(T_2)} = \frac{H(T_1)}{H(T_2)}$$
+
+_Proof._ The fact that $\dnat(S \times T_1)$ and $\dnat(S \times T_2)$ exist is guaranteed by [Lemma 7][density1].  
+The rest is just calculation using Lemma 7. $\proofqed$
+
+
+
+bla bla more connective text
+
+The most obvious choice for a set in this family would look like $\lbrace 1, 2, 3 \rbrace$. Aside from the fact that this has zero density (which we'll ignore for a second), the densest looking subset $A$ of $\lbrace 1, 2, 3 \rbrace$, such that $A, 2A, 3A$ are disjoint, is $A = \lbrace 1 \rbrace$ or something. None of that means anything until we actually realize that we should include all of the different possible factors other than $2$ or $3$.
+
+A set in this family then looks like $\lbrace 1, 2, 3 \rbrace \times \lbrace k \mid \gcd(k, 6) = 1 \rbrace$.  
+The densest subset $A$ of this set, again with $A, 2A, 3A$ disjoint, is $\lbrace 1 \rbrace \times \lbrace k \mid \gcd(k, 6) = 1 \rbrace = \lbrace k \mid \gcd(k, 6) = 1 \rbrace$.  
+This subset has relative density $\frac{1}{1 + \frac{1}{2} + \frac{1}{3}} = \frac{6}{11}$. Looks good!
+
+Unfortunately, we are unable to create a partition of $\NN$ using sets of this shape.
+
+
 
 #### Lower Density
 
@@ -555,28 +739,7 @@ What happens when we greedily shove elements into $A$, lowest first?
 
 After some time we arrive at $A = \lbrace 1, 4, 5, 7, 9, 11, 13, 16, \ldots \rbrace$.
 
-> **Lemma TODO.** The set $A$ consists of all $4^i 9^j k$ where $\gcd(k, 6) = 1$.
 
-_Proof._ Search the sequence on OEIS (it's one of mine).  
-Suppose we have proven that $A \cap \lbrack n \rbrack$ is full of the desired elements, and let $n+1$ be written in the form $2^i 3^j k$ for $i, j \geq 0$ and $\gcd(k, 6) = 1$. Suppose that $i, j$ are not both even, we will show that $n+1$ cannot be included in the set $A$.
-
-If $i$ is odd and $j$ is even, then $2^{i-1}3^jk$ is an element of $A$, and so $n+1$ is twice an element of $A$ and cannot be added to the set. A similar idea works if $i$ is even and $j$ is odd.
-
-If $i, j$ are both odd, then $2^{i+1} 3^{j-1}k = \frac{2}{3}(n+1) \leq n$ is an element of $A$.  
-Then $2A$ would contain $2(n+1) = 2^{i+1} 3^j k$ and $3A$ would contain $3 \cdot 2^{i+1}3^{j-1}k = 2^{i+1} 3^j k$.  
-In this case, $2A$ and $3A$ are not disjoint.
-
-So $n+1 = 2^i 3^j k$ can only be included in $A$ if $i, j$ are both even. 
-
-We can always include integers for which $i, j$ are both even during this greedy construction (you can verify that if you want, but I want to move on) so the lemma is proved. $\proofqed$
-
-Let's also compute the density of this set for good measure.
-
-We'll decompose $A = A_0 \times A_1$ where $A_0 = \lbrace 4^i 9^j \mid i, j \geq 0 \rbrace$ and $A_1 = \lbrace k \mid \gcd(k, 6) = 1 \rbrace$.  
-We can verify that $A_1$ is periodic and so has density $\frac{2}{6} = \frac{1}{3}$.  
-Also, $A_1 \perp A_0$, so by [Lemma 7][density1],
-
-$$\dnat(A) = \dnat(A_1) H(A_0) = \frac{1}{3} \sum_{i, j \geq 0} \frac{1}{4^i 9^j} = \frac{1}{2}$$
 
 In this case and in related cases, we'll be visualizing our set $A$ as a subset of an infinite grid, similarly to the lines of squares from before:
 
@@ -678,114 +841,7 @@ So then, returning to our sets $A = Q \times B$, we have $\dnat(A) \leq \frac{1}
 This looks really good, but we remember that this currently has no 
 
 
----
 
-## Upper Density
-
-We will not skip straight to my proof. Instead I'll first invite you to try to prove it yourself.
-
-I think that most attempts at a proof for this case will slightly fall short of the desired bound. It's strange how elusive it seems to be, which is even stranger when you see my proof, which provides an even stronger bound than needed. That's actually another interesting aspect here, but not so surprising if you think about it[^2].
-
-The first thing we could notice is that if $A \perp \lbrace 1, 2, 3 \rbrace$, then naturally $A \perp \lbrace 1, 2\rbrace$. This case is quite easy! We can for example let $U$ be the set of all $4^i * j$ for $i \geq 0$ and $j$ odd, after which $U \times \lbrace 1, 2 \rbrace = \NN$ and [Lemma 9][density1] kicks in - we get $\dsup(A) \leq \frac{2}{3}$. The details here are not hard to fill in, [Lemma 7][density1] being especially helpful.
-
-Unfortunately though this is quite far from our desired bound. 
-
-A next attempt can be made by using the counting function $A(x) = \left\vert A \cap \lbrace 1, 2, \ldots, \lfloor x \rfloor\rbrace\right\vert$.
-
-Write $R = A\cup 2A \cup 3A$, so that $R(x) = A(x) + A(x/2) + A(x/3)$.
-
-We'll start with the bound $R(x) - R(x/2) \leq \frac{x}{2} + 1$. Expanding the function,
-
-$$\begin{align*}
-R(x) - R(x/2) &\leq \frac{x}{2} + 1\\
-A(x) + A\left(\frac{x}{2}\right) + A\left(\frac{x}{3}\right) - A\left(\frac{x}{2}\right) - A\left(\frac{x}{4}\right) - A\left(\frac{x}{6}\right) &\leq \frac{x}{2} + 1
-\end{align*}$$
-
-Since $\frac x3 > \frac x4$, the term $A(x/3) - A(x/4)$ is nonnegative and can be removed from the left hand side:
-
-$$A(x) - A\left(\frac{x}{6}\right) \leq \frac{x}{2} + 1$$
-
-Now substituting $x/6$:
-
-$$A\left(\frac{x}{6}\right) - A\left(\frac{x}{6^2}\right) \leq \frac{x}{2 \cdot 6} + 1$$
-
-And then substituting $x/6$ again, and so on, until $x/6^n < 1$, we obtain
-
-$$\begin{align*}
-A(x) &= \left\lbrack A(x) - A\left(\frac x6\right)\right\rbrack + \left\lbrack A\left(\frac x6\right) - A\left(\frac{x}{6^2}\right)\right\rbrack + \ldots + \left\lbrack A\left(\frac{x}{6^{n-1}}\right) - A\left(\frac{x}{6^n}\right)\right\rbrack\\
-&\leq \left\lbrack \frac{x}{2} + 1\right\rbrack + \left\lbrack \frac{x}{2 \cdot 6} + 1\right\rbrack + \left\lbrack \frac{x}{2 \cdot 6^2} + 1\right\rbrack + \ldots + \left\lbrack \frac{x}{2 \cdot 6^{n-1}} + 1\right\rbrack\\
-&\leq n + \left(\sum_{k \geq 0} \frac{1}{2 \cdot 6^k}\right)x\\
-&\leq n + \frac{3}{5}x
-\end{align*}$$
-
-We only needed to simplify a geometric series to get this result. We have $n = O(\log(x))$, so
-
-$$A(x) \leq \frac{3}{5}x + O(\log(x))$$
-
-Thus immediately $\dsup(A) \leq \frac{3}{5} = 0.6$, which is better than $2/3$ but worse than $6/11 = 0.54\ldots$ which still is out of reach. Maybe there's some way to modify this telescoping method to get a tighter bound. Clearly there was some loss when we threw out $A(x/3) - A(x/4)$.
-
----
-
-The best way that I have found to prove the desired result relies on the following idea.
-
-> **Lemma 18.** If $S \cup T = \NN$ then $\dsup(A) \leq \dsup(A \cap S) + \dsup(A \cap T)$.
-
-_Proof._ This is a consequence of subadditivity of lim sup (see [Lemma 2](density1)). $\proofqed$
-
-> **Lemma 19.** If $S_1 \cup S_2 \cup \ldots = \NN$, and $\lim_{n \to \infty} \dsup(S_{n+1} \cup S_{n+2} \cup \ldots) = 0$, then
->
-$$\dsup(A) \leq \sum_{k \geq 1} \dsup(A \cap S_k)$$
-
-_Proof._ This is intuitive but actually seems subtle so I am going to give it real thought.  
-Lemma 18 can be extended to families $S_1, S_2, \ldots, S_n$ without thinking by just applying it $n-1$ times.  
-Now notice that
-
-$$\NN - (S_1 \cup S_2 \cup \ldots \cup S_n) \subseteq S_{n+1} \cup S_{n+2} \cup \ldots$$
-
-so that by Lemma 18, we have
-
-$$\dsup(A) \leq \sum_{k \leq n} \dsup(A \cap S_k) + \dsup(S_{k+1} \cup S_{k+2} \cup \ldots)$$
-
-If any partial sum for a given $n$ exceeds $1$ then we are trivially done. Otherwise it is bounded, and by monotonicity the sum converges to some constant $c = \sum_{k \geq 1} \dsup(A \cap S_k)$. We then have
-
-$$\dsup(A) \leq c + \dsup(S_{k+1} \cup S_{k+2} \cup \ldots) \to c$$
-
-and therefore that $\dsup(A) \leq \sum_{k \geq 1} \dsup(A \cap S_k)$ as desired. $\proofqed$
-
-We will rewrite the inequality as follows when all $\dnat(S_k)$ exist:
-
-$$\dsup(A) \leq \sum_{k \geq 1} \frac{\dsup(A \cap S_k)}{\dnat(S_k)} \cdot \dnat(S_k)$$
-
-The conceptual reason for this may be clear.
-
-The quantity $\frac{\dsup(A \cap S_k)}{\dnat(S_k)}$ can be interpreted as the relative density of $A$ in $S_k$.  
-The strategy for the following proof is to select $S_k$ as a nice partition of $\NN$ (so that $\sum \dnat(S_k) = 1$).  
-We also want the relative density of $A$ in $S_k$ to be at most $\delta \leq \frac{6}{11}$, at which point
-
-$$\dsup(A) \leq \sum_{k \geq 1} \frac{\dsup(A \cap S_k)}{\dnat(S_k)} \cdot \dnat(S_k) \leq \sum_{k \geq 1} \delta \cdot \dnat(S_k) = \delta \cdot \sum_{k \leq 1} \dnat(S_k) = \delta \leq \frac{6}{11}$$
-
-The problem of choosing the family of sets $S_k$ is now our focus.
-
-It happens that the structure of these sets can be very regular.
-
-> **Lemma 20.** Suppose $S, T_1, T_2$ are sets such that $S \perp T_1$, $S \perp T_2$, and such that $\dnat(S) > 0$ exists. Then
-> 
-$$\frac{\dnat(S \times T_1)}{\dnat(S \times T_2)} = \frac{\dnat(S) H(T_1)}{\dnat(S) H(T_2)} = \frac{H(T_1)}{H(T_2)}$$
-
-_Proof._ The fact that $\dnat(S \times T_1)$ and $\dnat(S \times T_2)$ exist is guaranteed by [Lemma 7][density1].  
-The rest is just calculation using Lemma 7. $\proofqed$
-
-
-
-bla bla more connective text
-
-The most obvious choice for a set in this family would look like $\lbrace 1, 2, 3 \rbrace$. Aside from the fact that this has zero density (which we'll ignore for a second), the densest looking subset $A$ of $\lbrace 1, 2, 3 \rbrace$, such that $A, 2A, 3A$ are disjoint, is $A = \lbrace 1 \rbrace$ or something. None of that means anything until we actually realize that we should include all of the different possible factors other than $2$ or $3$.
-
-A set in this family then looks like $\lbrace 1, 2, 3 \rbrace \times \lbrace k \mid \gcd(k, 6) = 1 \rbrace$.  
-The densest subset $A$ of this set, again with $A, 2A, 3A$ disjoint, is $\lbrace 1 \rbrace \times \lbrace k \mid \gcd(k, 6) = 1 \rbrace = \lbrace k \mid \gcd(k, 6) = 1 \rbrace$.  
-This subset has relative density $\frac{1}{1 + \frac{1}{2} + \frac{1}{3}} = \frac{6}{11}$. Looks good!
-
-Unfortunately, we are unable to create a partition of $\NN$ using sets of this shape.
 
 ---
 
@@ -802,6 +858,5 @@ The code for this blog post is available nowhere.
 [^ftnote_onedim_check_2]: If $B$ is not one-dimensional, in other words it is not a subset of the powers of $p$, then the exact shape of the blobs we're tiling will depend on the relative sizes of the factors involved, and so the numbers $n_k$ may not always be the same powers of the same primes in the same order.
 [^ftnote_ihateinduction]: Induction is objectively the worst way to ever decide to prove a claim, because it almost never seems to give you any actual insight about why whatever thing you're proving is actually true. I'm very sorry I used it. I'm trying to replace this with a proof without induction which should not be that hard I'm just really tired thanks partly to SanguineChameleon's 20th birthday bash (my team placed 7th overall which wasn't so bad, it was a good time).
 [^ftnote_theorem]: I realize actually I haven't felt strongly that many of my things need to be theorems. I mean that's pretty clear since I'm up to 26 Lemmas or something in this series and only two Theorems after this one. I actually went and checked, in the first blog post in this series, I said something about "definitions that will make our theorems look nicer" and then proceeded to not give a single theorem the entire time, only Lemmas.
-[^2]: In the previous entries in this series, we've seen that if we have $A \times B = \NN$ such that every product $ab$ is unique (referred to by Erdős and Saffari as $A$ and $B$ being "direct factor pair"), and such that this construction is nice enough in some way, then we have $\dnat(A) = H(B)^{-1}$ exactly (see for example the analysis of $R_0 \times R_1$ in [Lemma 8 of the first post][density1], or the setup with $U$ and $V$ in [Lemma 9 of the second post][density2]). If $B$ was nicer, like $\lbrace 1, 2, 3, 6\rbrace$, then we would have an equivalently nice set $U$ so that $U \times B = \NN$ with density $H(B)^{-1}$ which would make the proof easy. Here, we should notice that $B = \lbrace 1, 2, 3 \rbrace$ does not permit such a construction. A hypothetical setup with $U \times \lbrace 1, 2, 3 \rbrace = \NN$ would force $1 \in U$, and also then $4 \in U$, but then we find it impossible to include $6 \in U$. This, in other words, is caused by the simple fact that there is no perfect tiling of a quarter plane by the (oriented) L triomino.
 
 ---
