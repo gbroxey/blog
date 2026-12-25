@@ -661,6 +661,17 @@ To compute the actual maximum of $\dsup(A)$, we need to be looking at some speci
 
 Note that this is only an improvement in the number of members of $T$, not in the number of members of $T \times B$. The left configuration covers five out of six cells with two members $T = \lbrace 1, 4, \ldots \rbrace$, and the right configuration covers a different five cells but this time with three members $T = \lbrace 1, 6, 8, \ldots \rbrace$. That means $t(8) = 3$ instead of $2$, but $t_{\times B}(8) = 5$ which is the same as in the greedy solution.
 
+Here is a larger example:
+
+![best-123-144](./images/wip2/best-123-144.svg){:.img.centered}
+
+The left side is the lexicographically earliest optimal solution which shows $t(144) = 9$, and the right side is the lexicographically earliest optimal solution which shows $t_{\times B}(144) = 20$ (notice that we're covering an extra square compared to the one at the left). These things behave in a very interesting manner, and I really recommend you investigate on your own!
+
+For now, just trust me that I have a really good computer program which computes these. By doing so, using Lemma 21, we can compute an interval on which we are confident $\max \dsup(A)$ and $\max \dsup(A \times B)$ live. It turns out the latter is much faster, because we can cover most of the natural numbers in a very forcing way, but optimizing $\max \dsup(A)$ leaves a lot of annoying wiggle room.
+
+Our first successful proof that $\dsup(A) \leq 6/11$ comes from computing the sequence $n_1, n_2, \ldots$ of smallest integers such that $t(n_k) = k$, which starts
+
+$$\lbrace 1, 4, 8, 16, 32, 36, 64, \ldots \rbrace$$
 
 
 ---
