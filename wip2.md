@@ -673,6 +673,26 @@ Our first successful proof that $\dsup(A) \leq 6/11$ comes from computing the se
 
 $$\lbrace 1, 4, 8, 16, 32, 36, 64, \ldots \rbrace$$
 
+You can see the diagrams associated with these values below:
+
+![123-calculation](./images/wip2/123-calculation.svg){:.img.centered}
+
+To be sure that my sequence of $n_k$ values is correct, you would need to prove that these are actually the minimal examples which can fit $1, 2, 3,$ etc. corners onto them. It's intricate and so I just had my computer do it.
+
+The sum of $1/n_k$ over the given values is $\frac{871}{576}$, and the sum of $1/n_k$ over all _possible_ values $n_k > 64$ is $\frac{23}{192}$ (computed by subtracting from $3$ all terms $1/(2^i 3^j)$ over $2^i 3^j \leq 64$), and so by Lemma 21 we have
+
+$$\dsup(A) \leq \frac{1}{3} \times \left(\frac{871}{576} + \frac{23}{192}\right) = \frac{235}{432} \approx 0.544 < \frac{6}{11} \approx 0.545$$
+
+Success! Conjecture 1 holds here. Probably you agree with me that this proof is far from ideal. It's really just brute force which makes me sad. It doesn't even immediately generalize... I mean, I guess it generalizes in the sense that we can just do brute force calculation on the rest of the cases too. Anyways, we should not be totally satisfied with this approach.
+
+That being said, by computing all $n_k \leq 2^{32}$, we obtain the following interval:
+
+$$\frac{626821099753399}{1218719480020992}\leq \max \dsup(A) \leq \frac{5641395144193769}{10968475320188928}$$
+$$0.5143276\ldots \leq \max \dsup(A) \leq 0.5143281\ldots$$
+
+The fraction with smallest denominator in this range is $\frac{700}{1361}$, but it would be totally crazy if that were actually the real value. I have basically no reason at all to suspect that $\max \dsup(A)$ here is not irrational. I will probably try to do a more detailed study of this particular value later, but we have more flavorful fish to fry.
+
+Last data point for now: $\max \dsup(A \times B) \approx 0.922$, but its real identity is a miraculously rational constant with a ton of digits. Investigate on your own!
 
 ---
 
