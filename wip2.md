@@ -482,7 +482,7 @@ $$\ldsup(A) \leq \prod_{p \in \mathbb P_B} \left(1 - p^{-1} \right) \times \tau(
 > 
 $$\ldsup(A \times B) \leq \prod_{p \in \mathbb P_B} \left(1 - p^{-1} \right) \times \tau(B) \times H(B)$$
 > 
-> Both of these are achieved by some $A$ which has a natural density, which makes the second inequality a little nicer since for such $A$ with $A \perp B$, we know $A \times B$ also has a natural density equal to $\dnat(A) H(B)$ (see [Lemma 7][density1]).
+> Both of these are achieved by some $A$ which has a natural density, which makes the second inequality a little nicer since for such $A$ with $A \perp B$, we know $A \times B$ also has a natural density equal to $\dnat(A) H(B)$ (see [Lemma 7][density1]). This also means that, for finite $B$, we have $\max \dinf(A) = \max \ldinf(A) = \max \ldsup(A)$.
 
 _Proof._ Let's start by justifying to ourselves that $\tau(B)$ is always defined. Clearly $H(T)$ is bounded above by $\prod_{p \in \mathbb P_B} \left(1 - p^{-1} \right)^{-1}$, so $\sup H(T)$ exists. We can explore early prefixes $T_0 \subseteq \lbrace 1, \ldots, k \rbrace$ such that we can always extend $T_0$ to some larger set $T$ which still satisfies $T \perp B$ and such that $H(T)$ approaches $\sup H(T)$. As we make $k$ higher, we just filter out the prefixes $T_0$ which we can no longer extend to approach $\sup H(T)$. Something something axiom of choice QED.
 
@@ -732,7 +732,7 @@ $$\dsup(A) \leq \sum_{k \geq 1} \frac{\dsup(A \cap S_k)}{\dnat(S_k)} \cdot \dnat
 The conceptual reason for this may be clear.
 
 The quantity $\dsup(A \cap S_k) / \dnat(S_k)$ can be interpreted as the relative upper density of $A$ in $S_k$.  
-The strategy for the following proof is to select $S_k$ as a nice partition of $\NN$ such that $\sum \dnat(S_k) = 1$, and such that the relative density of $A$ in $S_k$ to be at most $\frac{6}{11}$, at which point
+The strategy for the following proof is to select $S_k$ as a nice partition of $\NN$ such that $\sum \dnat(S_k) = 1$, and such that the relative density of $A$ in $S_k$ is at most $\frac{6}{11}$, at which point
 
 $$\dsup(A) \leq \sum_{k \geq 1} \frac{\dsup(A \cap S_k)}{\dnat(S_k)} \cdot \dnat(S_k) \leq \sum_{k \geq 1} \frac{6}{11} \dnat(S_k) = \frac{6}{11}$$
 
@@ -790,113 +790,79 @@ If we want this to be no larger than $1 / (1 + p^{-1} + q^{-1})$, then we requir
 
 $$1 + p^{-1} + q^{-1} \leq 1 + (p/q) + q^{-1}$$
 
-and so $q \leq p^2$. If $q = p^2$, by the way, then $\lbrace 1, p, p^2 \rbrace$ is a member of a direct factor pair, so we just ignore that case. Our proof handles every $B = \lbrace 1, p, q \rbrace$ with $1 < p < q < p^2$, todo todo coprime or do they all work
+and so $q \leq p^2$. If $q = p^2$, by the way, then $\lbrace 1, p, p^2 \rbrace$ is a member of a direct factor pair, so we just ignore that case. Our proof handles every $B = \lbrace 1, p, q \rbrace$ with $1 < p < q < p^2$ such that $p, q$ are relatively prime.[^ftnote_1pq]
 
+We get an upper bound for $A \perp \lbrace 1, p, q \rbrace$ in those cases, which is
 
+$$\dsup(A) \leq \frac{1+p^{-2}}{(1+p^{-1}+p^{-2})(1+q^{-1})} < \frac{1}{1 + p^{-1} + q^{-1}}$$
 
+Next observation: we can accomplish the same thing with only one shape. Here it is:
 
+![123-best-proof-rect](./images/wip2/123-best-proof-rect.svg){:.img.centered}
 
+Okay, you can probably guess why this works, and you can see from my labels that we'll be finding that $15/28$ bound directly this time. All we need to do is write some improvement rules for subsets of these rectangles, which is really easy.
 
+> Suppose $A$ is a subset of $S_i = V \times \lbrace k, 2k, 4k, 3k, 6k, 12k \rbrace$.  
+> For each $v \in V$:  
+> - If $vk$ is not in $A$, add it in, replacing either of $2k, 3k$ if necessary.
+> - If $4vk$ is not in $A$, add it in, replacing either of $6k, 12k$ if necessary.
 
+This is a straightforward combination of the previous two shapes' rules, and again determines $A = V \times \lbrace k, 4k \rbrace$, and so the relative density in each rectangle is at most (again by Lemma 29)
 
-#### Lower Density
+$$\frac{H(\lbrace k, 4k \rbrace)}{H(\lbrace k, 2k, 4k, 3k, 6k, 12k \rbrace)} = \frac{15}{28}$$
 
-THIS SECTION TODO
+Once again this generalizes to all $\lbrace 1, p, q \rbrace$ with $1 < p < q < p^2$ such that $p, q$ are relatively prime.
 
-What happens when we greedily shove elements into $A$, lowest first?
+What about $q > p^2$? Like, for example, $B = \lbrace 1, 2, 5 \rbrace$?  
 
-<center><img src = "./images/wip2/greedy.svg" style="width: 80vw"/></center>
+Let's revisit that after we figure out what's going on with lower density in the $\lbrace 1, 2, 3 \rbrace$ case.
 
+---
 
-After some time we arrive at $A = \lbrace 1, 4, 5, 7, 9, 11, 13, 16, \ldots \rbrace$.
+### Lower Density
 
+Remember that the greedy algorithm's construction for $A \perp \lbrace 1, 2, 3 \rbrace$ looked like this:
 
+![greedy-123-blobs](./images/wip2/greedy-123-blobs.svg){:.img.centered}
 
-In this case and in related cases, we'll be visualizing our set $A$ as a subset of an infinite grid, similarly to the lines of squares from before:
+Also make sure you've got Lemma 25 in the front of your mind. We want to compute $\tau(\lbrace 1, 2, 3 \rbrace)$, which is the maximum sum of inverses $H(T)$ over $T$ being a subset of our quarter plane (set of integers $2^i 3^j$ with $i, j \geq 0$) satisfying $T \perp \lbrace 1, 2, 3 \rbrace$. The maximum lower density of $A$ will be $(1 - 2^{-1})(1 - 3^{-1})\tau(\lbrace 1, 2, 3 \rbrace) = \frac{1}{3} \tau(\lbrace 1, 2, 3 \rbrace)$.
 
-TODO PICTURE
+It was true of some simpler cases earlier in the article, and it is true here: the greedy construction is also optimal when it comes to the lower / logarithmic density of the set $A$. The proof, however, is not as straightforward, because it is not quite as obvious why $\tau(B)$ should be obtained by the greedy algorithm (compare to Lemma 26, where the fact that including $p^k$ is better than including all of $p^{k+1}, p^{k+2}, \ldots$ means greedy is always optimal).
 
-Since we're looking at one slice at a time, remember that really all of these numbers are scaled by some integer not divisible by $2$ or $3$. For this set $A$, all of the slices look the same, so I just drew the first one. The members of $A$ are represented by the circled (?) values, and the L-triominoes show you where the corresponding members of $2A$ and $3A$ are.
+> **Lemma 30.** If $T$ is a set of integers all of the form $2^i 3^j$ such that $T, 2T, 3T$ are disjoint, then $H(T) \leq \frac{3}{2}$. Therefore if $A \perp \lbrace 1, 2, 3 \rbrace$, then $\dinf(A) \leq \frac{1}{2}$.
 
-So why did we do all that?
+_Proof._ This proof bears some resemblance to the ideas present in the previous section - split all the integers $2^i 3^j$ into nice sections in which we better understand how the elements of $T$ can fit together.
 
-The reason is that this greedy construction is really interesting, because we can make a denser construction without a huge amount of pain (we'll do this in a bit), and also because this construction *actually is optimal* when it comes to the lower density of the set $A$.
+For every integer $k \geq 0$, write $Q_k$ for the set of all integers of the form $2^i 3^j$ with $i+j = k$, and then let $T_k = T \cap Q_k$. We're looking at diagonals of the quarter-plane:
 
-This section is dedicated to providing a proof that, if $S \perp \lbrace 1, 2, 3 \rbrace$, then $\dinf(S) \leq \frac{1}{2}$.
+![123-diagonals](./images/wip2/123-diagonals.svg){:.img.centered}
 
-To do so, we need to introduce the concept of logarithmic density (exciting!!).
+Here we have 
 
-(cut content)
+$$T = \lbrace 18, 24, 32, 81, 108, \ldots \rbrace$$
+$$T_0 = T_1 = T_2 = \emptyset \qquad T_3 = \lbrace 18 \rbrace \qquad T_4 = \lbrace 24, 81 \rbrace$$
 
-But we can do *more*:
-
-> **Theorem TODO.** If $A \perp \lbrace 1, 2, 3 \rbrace$, then $\ldinf(A) \leq \frac{1}{2}$, and so $\dinf(A) \leq \frac{1}{2}$.  
-> Therefore the greedy construction maximizes lower density here.
-
-TODO RELABEL BELOW VARS
-
-_Proof._ From here on, let's write $Q$ for the set of all naturals of the form $6k \pm 1$ (equivalently the set of all naturals not divisible by $2$ or by $3$), and also write $R$ for the set of all integers of the form $2^i 3^j$. This way, all of the dilations $rQ$ are disjoint (so that $Q \perp R$), and $Q \times R = \NN$.
-
-Immediately $\dnat(Q) = \varphi(6)/6 = 1/3$.  
-
-This setup is particularly useful to us in this problem.
-
-Let's say we have figured out some set $B$ such that $B, 2B, 3B$ are disjoint, but rather than allowing $B \subseteq \NN$, we restrict all of its elements to be of the form $2^i 3^j$ (so that $B \subseteq R$). Clearly such a set has density zero, since $R(x) = O(\log(x)^2)$.
-
-We can then construct from this a set $A \subseteq \NN$, with nonzero density, such that $A, 2A, 3A$ are disjoint. The idea is to fill in all the missing prime factors - simply use $A = Q \times B$.
-
-Since $Q \perp R$ and $B \subseteq R$, we have $Q \perp B$, and (Lemma 7) we have $\dnat(A) = \dnat(Q) H(B) = \frac{1}{3}H(B)$.
-
-When it comes to sets of this form, then, we should attempt to put an upper bound on $H(B)$.
-
-To be clear: if $B$ is a set of integers, all of the form $2^i 3^j$, such that $B, 2B, 3B$ are disjoint, then how large can $H(B) = \sum_{b \in B} \frac{1}{b}$ be?
-
-A first attempt looks like this:
-
-$$\begin{align*}
-3 = \sum_{i, j \geq 0} \frac{1}{2^i 3^j} &\geq \sum_{n \in B \cup 2B \cup 3B} \frac{1}{n}\\
-&\geq \sum_{b \in B} \left(\frac{1}{b} + \frac{1}{2b} + \frac{1}{3b}\right)\\
-&\geq \left(1 + \frac{1}{2} + \frac{1}{3}\right)\sum_{b \in B} \frac{1}{b}\\
-&\geq \frac{11}{6} H(B)
-\end{align*}$$
-
-so therefore we get the easy bound $H(B) \leq \frac{18}{11} \approx 1.64$.
-
-If we translate this back, for sets of the form we discussed before, we get $\dnat(A) \leq \frac{1}{3} \times \frac{18}{11} = \frac{6}{11}$. Note that this does *not* prove $\dsup(A) \leq \frac{6}{11}$ for all sets $A$ such that $A, 2A, 3A$ are disjoint, but only for those of the special type $Q \times B$ as before.
-
-We can get a better bound on $H(B)$ (in fact, the best possible bound) as follows:
-
-> **Lemma TODO.** Let $B$ be any set of integers, all of the form $2^i 3^j$, such that $B, 2B, 3B$ are disjoint.  
-> Then $H(B) = \sum_{b \in B} \frac{1}{b} \leq \frac{3}{2} = 1.5$.
-
-_Proof._ This proof bears some resemblance to the ideas present in the previous section - split all the integers $2^i 3^j$ into nice sections in which we better understand how the elements of $B$ can fit together.
-
-For every integer $k \geq 0$, write $Q_k = \sum \frac{1}{b}$ over those elements $b = 2^i 3^j \in B$ satisfying $i+j = k$. Thinking geometrically, if we plot each $2^i 3^j$ at the point $(i, j)$ in a quarter plane, each $Q_k$ is a diagonal strip of length $k+1$.
-
-***TODO DIAGRAM***
+and so on. 
 
 We'll be thinking in terms of pairs of diagonals $Q_{2k}$ and $Q_{2k+1}$.  
-Notice that $2Q_{2k} \subseteq Q_{2k+1}$ and $3Q_{2k} \subseteq Q_{2k+1}$.  
-The strategy here is to obtain an upper bound on $H(B \cap Q_{2k}) + H(B \cap Q_{2k+1})$, and then add this over all $k \geq 0$ to obtain an upper bound on $H(B)$.
+The strategy here is to obtain an upper bound on $H(T_{2k}) + H(T_{2k+1})$, and then add this over all $k \geq 0$ to obtain an upper bound on $H(T)$.
 
-Because $B, 2B,$ and $3B$ are all disjoint, we have
+Because $T, 2T$, and $3T$ are all disjoint, we have
 
 $$\begin{align*}
-H(Q_{2k+1}) &\geq H\left((B \cup 2B \cup 3B) \cap Q_{2k+1}\right)\\
-&\geq H(B \cap Q_{2k+1}) + H(2B \cap Q_{2k+1}) + H(3B \cap Q_{2k+1})\\
-&\geq H(B \cap Q_{2k+1}) + \frac{1}{2} H(B \cap Q_{2k}) + \frac{1}{3} H(B \cap Q_{2k})\\
-&\geq H(B \cap Q_{2k+1}) + \left(\frac{1}{2} + \frac{1}{3}\right) H(B \cap Q_{2k})
+H(Q_{2k+1}) &\geq H(T_{2k+1}) + H(2T_{2k}) + H(3T_{2k})\\
+&\geq H(T_{2k+1}) + \frac{5}{6} H(T_{2k})
 \end{align*}$$
 
-We can add $\left(1 - \frac{1}{2} - \frac{1}{3}\right)H(B \cap Q_{2k})$ to both sides to obtain
+We can add $H(T_{2k})/6$ to both sides to obtain
 
-$$H(Q_{2k+1}) + \left(1 - \frac{1}{2} - \frac{1}{3}\right)H(B \cap Q_{2k}) \geq H(B \cap Q_{2k+1}) + H(B \cap Q_{2k})$$
+$$H(Q_{2k+1}) + \frac{1}{6}H(T_{2k}) \geq H(T_{2k+1}) + H(T_{2k})$$
 
-So we see that to get the best upper bound on the right hand side, we should attempt to maximize $H(B \cap Q_{2k})$.
+So we see that to maximize the right hand side, we should attempt to maximize $H(T_{2k})$.
 
-It happens that since $Q_{2k}$ is a single diagonal (see the diagrams), to maximize $H(B \cap Q_{2k})$ we need to prioritize the inclusion of smaller numbers. You can visualize this as "sliding" all the elements down:
+Doing that is very easy - since it's just a single diagonal, we prioritize inclusion of smaller integers (so larger sum of inverses) by sliding integers downwards. You can write these out as specific rules for improving the diagonal $T_{2k}$, but here's what it might look like:
 
-***TODO DIAGRAM***
+AWAWAWAW
 
 Thus we see that $H(B \cap Q_{2k})$ is maximized when the relevant elements of $B$ are all $2^i 3^j$ where $i+j = 2k$ and both $i, j$ are even:
 
@@ -925,9 +891,10 @@ The code for this blog post is available nowhere.
 [saffari]: https://www.renyi.hu/~p_erdos/1979-10.pdf
 [abel]: https://en.wikipedia.org/wiki/Abel%27s_summation_formula
 
-[^ftnote_onedim_034]: Here the set of integers not divisible by $p$ has density $1 - \frac{1}{p}$, and we're taking the product of that set with $\lbrace 1, p^2, p^7, p^9, \ldots \rbrace$. See [Lemma 7][density1] again if you want.
-[^ftnote_onedim_check_2]: If $B$ is not one-dimensional, in other words it is not a subset of the powers of $p$, then the exact shape of the blobs we're tiling will depend on the relative sizes of the factors involved, and so the numbers $n_k$ may not always be the same powers of the same primes in the same order.
-[^ftnote_ihateinduction]: Induction is objectively the worst way to ever decide to prove a claim, because it almost never seems to give you any actual insight about why whatever thing you're proving is actually true. I'm very sorry I used it. I'm trying to replace this with a proof without induction which should not be that hard I'm just really tired thanks partly to SanguineChameleon's 20th birthday bash (my team placed 7th overall which wasn't so bad, it was a good time).
-[^ftnote_theorem]: I realize actually I haven't felt strongly that many of my things need to be theorems. I mean that's pretty clear since I'm up to 26 Lemmas or something in this series and only two Theorems after this one. I actually went and checked, in the first blog post in this series, I said something about "definitions that will make our theorems look nicer" and then proceeded to not give a single theorem the entire time, only Lemmas.
+[^ftnote_onedim_034]: Here the set of integers not divisible by $p$ has density $1 - \frac{1}{p}$, and we're taking the product of that set with $\lbrace 1, p^2, p^7, p^9, \ldots \rbrace$. See [Lemma 7][density1] again if you want.  
+[^ftnote_onedim_check_2]: If $B$ is not one-dimensional, in other words it is not a subset of the powers of $p$, then the exact shape of the blobs we're tiling will depend on the relative sizes of the factors involved, and so the numbers $n_k$ may not always be the same powers of the same primes in the same order.  
+[^ftnote_ihateinduction]: Induction is objectively the worst way to ever decide to prove a claim, because it almost never seems to give you any actual insight about why whatever thing you're proving is actually true. I'm very sorry I used it. I'm trying to replace this with a proof without induction which should not be that hard I'm just really tired thanks partly to SanguineChameleon's 20th birthday bash (my team placed 7th overall which wasn't so bad, it was a good time).  
+[^ftnote_theorem]: I realize actually I haven't felt strongly that many of my things need to be theorems. I mean that's pretty clear since I'm up to 26 Lemmas or something in this series and only two Theorems after this one. I actually went and checked, in the first blog post in this series, I said something about "definitions that will make our theorems look nicer" and then proceeded to not give a single theorem the entire time, only Lemmas.  
+[^ftnote_1pq]: Maybe this extends to certain cases where $p, q$ are not relatively prime, but the case where $p, q$ don't share any factors allows us to define the slices in the most natural way. Let $V$ be the integers divisible by neither of $p, q$, and then each slice is $A_v := A \cap \lbrace v \cdot p^i q^j \mid i, j \geq 0 \rbrace$. These slices are disjoint since if $v p^i q^j = w p^k q^l$, one side will have an extra factor of $p$ or $q$ so long as $(i, j) \neq (k, l)$, which would imply one of $p, q$ divides one of $v, w$ which is not true. Also, if $x = py$ (or $x = qy$, or $px = qy$) for $x, y$ in $A$, then $x, y$ belong to the same slice (every integer has a well defined $p,q$-free part, obtained by dividing out $p$ until you can't and then dividing out $q$ until you can't, and these equations imply they have the same $p,q$-free part, which is the factor in $V$ - this does not work for eg. $p = 4, q = 6$, since $12$ does not have a well defined $4,6$-free part).
 
 ---
