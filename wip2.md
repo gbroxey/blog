@@ -736,7 +736,7 @@ The strategy for the following proof is to select $S_k$ as a nice partition of $
 
 $$\dsup(A) \leq \sum_{k \geq 1} \frac{\dsup(A \cap S_k)}{\dnat(S_k)} \cdot \dnat(S_k) \leq \sum_{k \geq 1} \frac{6}{11} \dnat(S_k) = \frac{6}{11}$$
 
-The problem of choosing the family of sets $S_k$ is now our focus.
+The most useful part of this idea is that, when maximizing each $\dsup(A \cap S_k) / \dnat(S_k)$, we can just enforce $A \subseteq S_k$ completely, and then whatever manipulations we do on the set $A$ which might normally cause lots of problems outside of $S_k$ can be done so long as they don't cause problems inside of $S_k$. The problem of choosing the family of sets $S_k$ is now our focus. 
 
 It happens that some very pleasant sets will do the trick.
 
@@ -750,19 +750,58 @@ We are going to let $V$ be the set of integers not divisible by $2, 3$, partitio
 
 In this particular instance, the shapes we'll make are so simple that our improvement rules (Lemma 18) will work on them again, which means that the $A$ which maximizes $\dsup(A \cap S_i) / \dnat(S_i)$ can be of the form $V \times Y$ for some $Y \subseteq X_i$, and then we can compute the relative density as $H(Y) / H(X_i)$.
 
-The most useful shapes which are also the easiest to analyze are the ones of the form $X_i = \lbrace k, 2k, 3k \rbrace$. Here is the rule:
+The most natural shapes which are also the easiest to analyze are the ones of the form $X_i = \lbrace k, 2k, 3k \rbrace$. Here is the rule:
 
 > Suppose $A$ is a subset of $S_i = V \times \lbrace k, 2k, 3k \rbrace$.  
 > For each $v \in V$, if $vk$ is not in $A$ and either of $2vk, 3vk$ are in $A$, then replace them with $vk$. If none of $vk, 2vk, 3vk$ are in $A$ then add in $vk$.
 
-This clearly maintains $A \subseteq V \times \lbrace k, 2k, 3k \rbrace$ as well as $A \perp \lbrace 1, 2, 3 \rbrace$. Even better, it totally determines that $A = V \times \lbrace k \rbrace = kV$, so that (with Lemma 29)
+This clearly maintains $A \subseteq V \times \lbrace k, 2k, 3k \rbrace$ as well as $A \perp \lbrace 1, 2, 3 \rbrace$. Even better, it uniquely determines that $A = V \times \lbrace k \rbrace = kV$, so that for this type of set $S_i$, we have (with Lemma 29)
 
-$$\max \frac{\dsup(A \cap S_i)}{\dnat(S_i)} = \frac{H(\lbrace k \rbrace)}{H(\lbrace k, 2k, 3k \rbrace)} = \frac{6}{11}$$
+$$\max_A \frac{\dsup(A \cap S_i)}{\dnat(S_i)} = \frac{H(\lbrace k \rbrace)}{H(\lbrace k, 2k, 3k \rbrace)} = \frac{6}{11}$$
 
-TODO LAST PART
+Here is a partition $\lbrace X_i \rbrace$ corresponding to our random diagram from earlier, except this time we're using it for Lemma 28, so I've labeled each shape $X_i$ with the maximum relative upper density of $A \subseteq V \times X_i$ satisfying $A \perp \lbrace 1, 2, 3 \rbrace$.
+
+![random-123-blobs-relative-density](./images/wip2/random-123-blobs-relative-density.svg){:.img.centered}
+
+Unsurprisingly, the random gaps we've left cause us lots of issues, especially the singletons on which the maximum relative upper density of $A \subseteq V \times \lbrace k \rbrace$ is just $1$, since we can take $A = V \times \lbrace k \rbrace$ and that does satisfy $A \perp \lbrace 1, 2, 3 \rbrace$. The L-shapes that we analyzed a second ago work nicely though - we would just like one more shape to help us tile the quarter plane, and one which restricts the maximum relative upper density pretty well.
+
+The shape we need is $X_i = \lbrace 2k, 3k, 6k \rbrace$, which we can visualize as a 180 degree rotation of the L shapes we were using already. Here is the relevant calculation:
+
+> Suppose $A$ is a subset of $S_i = V \times \lbrace 2k, 3k, 6k \rbrace$.  
+> For each $v \in V$, if $2vk$ is not in $A$ and either of $3vk, 6vk$ are in $A$, then replace them with $2vk$. If none of $2vk, 3vk, 6vk$ are in $A$ then add in $2vk$.
+
+Okay, basically indistinguishable from the rule for the non-rotated shape, no new logic here.
+
+Again this uniquely determines that $A = V \times \lbrace 2k \rbrace = 2kV$, so that for this type of set $S_i$, we have (with Lemma 29)
+
+$$\max_A \frac{\dsup(A \cap S_i)}{\dnat(S_i)} = \frac{H(\lbrace 2k \rbrace)}{H(\lbrace 2k, 3k, 6k \rbrace)} = \frac{1}{2}$$
+
+Wow!!
+
+![123-best-proof](./images/wip2/123-best-proof.svg){:.img.centered}
+
+These two shapes easily tile the quarter plane together, and this provides a nice partition $\lbrace S_i \rbrace$ of $\NN$ such that the relative density of $A$ in each $S_i$ is either at most $6/11$ or at most $1/2$, and so since $1/2$ is less than $6/11$, we conclude that $\max \dsup(A) < 6/11$. If you actually compute the weighted sum of the $6/11$ and $1/2$ times the density of each part $S_i$ then you get $\max \dsup(A) \leq 15/28 \approx 0.536$. Just a reminder that this isn't tight, since these parts can interfere with each other and we're ignoring that fact.
+
+When does this generalize for $\lbrace 1, p, q \rbrace$? So long as $p < q$, the improvement rules for those two shapes we defined will work the same way, and the right-side-up L shape will give us a maximum relative upper density equal to the bound we're trying to prove, so we just need to look at the upside-down L shape. The relative upper density there is
+
+$$\frac{p^{-1}}{p^{-1} + q^{-1} + (pq)^{-1}} = \frac{1}{1 + (p/q) + q^{-1}}$$
+
+If we want this to be no larger than $1 / (1 + p^{-1} + q^{-1})$, then we require
+
+$$1 + p^{-1} + q^{-1} \leq 1 + (p/q) + q^{-1}$$
+
+and so $q \leq p^2$. If $q = p^2$, by the way, then $\lbrace 1, p, p^2 \rbrace$ is a member of a direct factor pair, so we just ignore that case. Our proof handles every $B = \lbrace 1, p, q \rbrace$ with $1 < p < q < p^2$, todo todo coprime or do they all work
+
+
+
+
+
+
 
 
 #### Lower Density
+
+THIS SECTION TODO
 
 What happens when we greedily shove elements into $A$, lowest first?
 
