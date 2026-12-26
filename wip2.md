@@ -840,45 +840,73 @@ For every integer $k \geq 0$, write $Q_k$ for the set of all integers of the for
 Here we have 
 
 $$T = \lbrace 18, 24, 32, 81, 108, \ldots \rbrace$$
+
 $$T_0 = T_1 = T_2 = \emptyset \qquad T_3 = \lbrace 18 \rbrace \qquad T_4 = \lbrace 24, 81 \rbrace$$
 
 and so on. 
 
-We'll be thinking in terms of pairs of diagonals $Q_{2k}$ and $Q_{2k+1}$.  
-The strategy here is to obtain an upper bound on $H(T_{2k}) + H(T_{2k+1})$, and then add this over all $k \geq 0$ to obtain an upper bound on $H(T)$.
+We'll be thinking in terms of pairs of diagonals $Q_{2k}$ and $Q_{2k+1}$. The strategy here is to obtain an upper bound on $H(T_{2k}) + H(T_{2k+1})$, and then add this over all $k \geq 0$ to obtain an upper bound on $H(T)$.
 
 Because $T, 2T$, and $3T$ are all disjoint, we have
 
 $$\begin{align*}
 H(Q_{2k+1}) &\geq H(T_{2k+1}) + H(2T_{2k}) + H(3T_{2k})\\
-&\geq H(T_{2k+1}) + \frac{5}{6} H(T_{2k})
+&\geq H(T_{2k+1}) + \left(\frac{1}{2} + \frac{1}{3}\right)H(T_{2k})
 \end{align*}$$
 
-We can add $H(T_{2k})/6$ to both sides to obtain
+We can add $\left(1 - \frac{1}{2} - \frac{1}{3}\right)H(T_{2k})$ to both sides to obtain
 
-$$H(Q_{2k+1}) + \frac{1}{6}H(T_{2k}) \geq H(T_{2k+1}) + H(T_{2k})$$
+$$H(Q_{2k+1}) + \left(1 - \frac{1}{2} - \frac{1}{3}\right)H(T_{2k}) \geq H(T_{2k+1}) + H(T_{2k})$$
 
-So we see that to maximize the right hand side, we should attempt to maximize $H(T_{2k})$.
+There's a specific reason I am not simplifying these fraction sums yet, just trust me for now. Anyways, we see that to maximize the right hand side, we should attempt to maximize $H(T_{2k})$. 
 
-Doing that is very easy - since it's just a single diagonal, we prioritize inclusion of smaller integers (so larger sum of inverses) by sliding integers downwards. You can write these out as specific rules for improving the diagonal $T_{2k}$, but here's what it might look like:
+Doing that is very easy - since it's just a single diagonal, we prioritize inclusion of smaller integers (so larger sum of inverses) by sliding integers downwards. We will these out as specific rules for improving the diagonal $T_{2k}$, but here's what it looks like:
 
-AWAWAWAW
+![123-diagonal-slide](./images/wip2/123-diagonal-slide.svg){:.img.centered}
 
-Thus we see that $H(B \cap Q_{2k})$ is maximized when the relevant elements of $B$ are all $2^i 3^j$ where $i+j = 2k$ and both $i, j$ are even:
+(The order is $T_4$ at top left, after one improvement at top right, after two improvements at bottom left, after three improvements at bottom right.)
 
-***TODO DIAGRAM***
+Here are the rules to follow to increase $H(T_{2k})$:
 
-In this case, we can see that $\left(\frac{1}{2} \frac{1}{3}\right)H(B \cap Q_{2k})$ is exactly equal to $H(Q_{2k+1})$, since for each $2^i 3^j$ with $i+j = 2k+1$, exactly one of $i$ or $j$ must be odd, corresponding to $\frac{1}{2}H(B \cap Q_{2k})$ or $\frac{1}{3} H(B \cap Q_{2k})$ respectively:
+> If $2^{2k}$ is not in $T_{2k}$, include it, perhaps replacing $2^{2k-1} 3^1$.  
+> If $2^{2k-2}3^2$ is not in $T_{2k}$, include it, perhaps replacing $2^{2k-3} 3^3$.  
+> If $2^{2k-4}3^{4}$ is not in $T_{2k}$, include it, perhaps replacing $2^{2k-5} 3^{5}$.  
+> ...  
+> If $3^{2k}$ is not in $T_{2k}$, include it. If we make it to this last rule, there will be nothing to replace.
 
-***TODO DIAGRAM***
+At the end, $T_{2k}$ is maximized by including every $2^i 3^j$ with $i+j = 2k$ and $i, j$ both even.
 
-TODO FINISH $\proofqed$
+In this case, we can see that $\left(\frac{1}{2} + \frac{1}{3}\right)H(T_{2k})$ is exactly equal to $H(Q_{2k+1})$ - just look at the bottom right of the above diagram, where the entire diagonal $Q_{5}$ is covered by $2T_4$ and $3T_4$.
 
-So then, returning to our sets $A = Q \times B$, we have $\dnat(A) \leq \frac{1}{3} \times \frac{3}{2} = \frac{1}{2}$.  
-This looks really good, but we remember that this currently has no 
+Here's that inequality we're working with again:
 
+$$H(Q_{2k+1}) + \left(1 - \frac{1}{2} - \frac{1}{3}\right)H(T_{2k}) \geq H(T_{2k+1}) + H(T_{2k})$$
 
+And remember this holds for ANY of the pairs of diagonals $T_{2k}, T_{2k+1}$ we are examining. We want the loosest upper bound possible, which we get when $H(T_{2k})$ is maximized, but in that case the left hand side magically simplifies! We get
 
+$$\max_T H(T_{2k}) \geq H(T_{2k+1}) + H(T_{2k})$$
+
+So it seems that this loosest-possible upper bound is actually tight, since we can just let $T_{2k+1}$ be empty and then maximize $T_{2k}$, and the sum over both diagonals at once is still optimal.
+
+That means $\tau(\lbrace 1, 2, 3 \rbrace) = \max H(T)$ is equal to the sum of $2^{-i}3^{-j}$ over $i, j$ even, which is just a product of two geometric series with a sum of $3/2$ as desired. $\proofqed$
+
+> **Lemma 31.** If $1 < p < q$ are relatively prime and $T$ is a set of integers all of the form $p^i q^j$ such that $T, pT, qT$ are disjoint, then  
+> 
+$$H(T) \leq \frac{1}{(1-p^{-2})(1-q^{-2})}$$
+> 
+> Therefore if $A \perp \lbrace 1, p, q \rbrace$, then 
+> 
+$$\dinf(A) \leq \frac{1}{1+p^{-1}+q^{-1}+(pq)^{-1}}$$
+> 
+> This is achievable by a set $A$ which satisfies $A \perp \lbrace 1, p, q, pq \rbrace$.
+
+_Proof._ The proof of Lemma 30 did not depend on the values $2, 3$. It's all the same. I guess the only thing to check is that $1 - p^{-1} - q^{-1} \geq 0$ since that was relevant to the inequality in the proof, but since $1 < p < q$ we're good. $\proofqed$
+
+---
+
+## $B = \lbrace 1, 3, 4, 12, 18 \rbrace$, the First Counterexample
+
+todo :)
 
 ---
 
