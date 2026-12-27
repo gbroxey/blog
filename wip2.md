@@ -3,14 +3,16 @@ title: "Nearly Disjoint Dilations: Some Finite Cases, and Counterexamples"
 ---
 
 > **Abstract.** Returning to density, we examine our main conjecture in the finite case.  
-We will be drawing lots of colorful squares.$\newcommand{\NN}{\mathbb N}
+> We will be drawing lots of colorful squares to exhibit some interesting methods for analyzing specific finite cases, which will lead to a counterexample of the conjectured inequality.
+
+---
+
+$\newcommand{\NN}{\mathbb N}
 \newcommand{\PP}{\mathbb P}
 \newcommand{\dnat}{\mathrm d}
 \newcommand{\dsup}{\overline{\mathrm d}}
 \newcommand{\dinf}{\underline{\mathrm d}}
 \newcommand{\proofqed}{\quad\quad\quad\square}$
-
----
 
 This is the third post in a series on density, which is the least popular subject on my blog but perhaps my favorite one to talk about - very unfortunate for everybody. Make sure to read [Density and GCDs][density1] and [Nearly Disjoint Dilations: Primes][density2] first!
 
@@ -920,7 +922,8 @@ Here is the first value, $t(9) = 3$, which is an improvement over the greedy way
 
 In order to show that there exists some $A \perp B$ with $\dsup(A) > H(B)^{-1}$, we just need a few values $t(m_k) \geq k$ as witnesses (see Lemma 22). I'm obviously going to present the ones $m_k$ which are actually the minimal integers with $t(m_k) = k$, but you don't need to prove that for it to suffice for a lower bound on the upper density of $A$. 
 
-To exceed $18/31$, it turns out that we need to compute all the $m_k \leq 864$, which amounts to eleven diagrams. We can avoid some of this though.
+To exceed $18/31$, it turns out that we need to compute all the $m_k \leq 864$, which amounts to eleven diagrams.  
+We can avoid some of this though.
 
 > **Lemma 32.** Suppose that there exists a certain sequence (finite or infinite) of witnesses $m_1, m_2, \ldots$ with $t(m_k) \geq k$ for each k, again each not necessarily minimal. We know already by Lemma 22 that there exists some $A \perp B$ with upper density at least 
 > 
@@ -936,7 +939,7 @@ Okay, so for $B = \lbrace 1, 3, 4, 12, 18 \rbrace$, the greedy algorithm produce
 
 $$1, 2, 16, 27, 32, 54, 256, 432, \ldots$$
 
-Below, you can see some diagrams which show $t(9) \geq 3, t(16) \geq 4, t(128) \geq 7, t(162) \geq 8$.
+Next up we will show that the third, fourth, seventh, and eighth of these are suboptimal and can be replaced. Below, you can see some diagrams which show $t(9) \geq 3, t(16) \geq 4, t(128) \geq 7, t(162) \geq 8$.
 
 ![witnesses-1341218-1](./images/wip2/witnesses-1341218-1.svg){:.img.centered}
 
@@ -947,6 +950,45 @@ Therefore we have some $A \perp \lbrace 1, 3, 4, 12, 18 \rbrace$ such that
 $$\begin{align*}\dsup(A) &\geq \frac{36}{65} + \frac{1}{3} \left(\frac{1}{9} - \frac{1}{16} + \frac{1}{16} - \frac{1}{27} + \frac{1}{128} - \frac{1}{256} + \frac{1}{162} - \frac{1}{432}\right) \\ &\geq \frac{2349793}{4043520} \approx 0.5811\end{align*}$$
 
 This exceeds $H(B)^{-1}$ by about $4.8 \times 10^{-4}$. Conjecture 1 is dead.
+
+By computation of all $n_k \leq 2^{23}$ (and using the same trick as above to boost our lower bound just a bit) we get that $\max \dsup(A)$ lives in the interval
+
+$$0.58176314 < \max \dsup(A) < 0.58176398$$
+
+and so $\max \dsup(A)$ starts $0.581763\ldots$
+
+The simplest fraction in that interval is $772/1327$ but that's definitely just garbage.
+
+### Lower Density
+
+Again the greedy solution is optimal. Here's that again:
+
+![greedy-1341218](./images/wip2/greedy-1341218.svg){:.img.centered}
+
+> **Lemma 33.** Let $k$ be of the form $2^i 3^j$. The maximum sum $H(T)$ over subsets $T$ of either of the below shapes (the right one only under consideration if $k$ is even), satisfying $T \perp \lbrace 1, 3, 4, 12, 18 \rbrace$, is $\frac{3}{2k}$, from $T = \lbrace k, 2k \rbrace$.
+
+![1341218-33-blank](./images/wip2/1341218-33-blank.svg){:.img.centered}
+
+![1341218-33-blank](./images/wip2/1341218-33-filled.svg){:.img.centered}
+
+_Proof._ The sum of $1/t$ over everything except $k, 2k$ is about $0.9/k$, which is worse than the achievable $3/(2k)$. That means we have to use at least one of them. If $2k \in T$, the only other members of $T$ could be $k, 4k, 18k, \frac{9}{2}k$. If we are to use only one of them, $k$ is preferable. The only way to use at least two of them is to use $4k$ and $\frac{9}{2}k$, and this is worse. $\proofqed$
+
+> **Lemma 34.** We have $\tau(\lbrace 1, 3, 4, 12, 18 \rbrace) = \frac{108}{65}$ and so $\max \dinf(A) = \frac{36}{65}$ which is achieved by the greedy solution from a while ago.
+
+_Proof._ Maximize $H(T)$ in each of the displayed chunks according to Lemma 33. $\proofqed$
+(I simplified the shapes a little bit because the diagram was a little bit busy... but you get the idea.)
+
+![1341218-34-dissection](./images/wip2/1341218-34-dissection.svg){:.img.centered}
+
+By the way, notice that we can't just reason on $4 \times 3$ rectangles since the top right corner can be filled. That's the reason we had to do a slightly weirder thing to prove the results.
+
+TODO $A \times B$ stuff
+
+---
+
+## $B = \lbrace 1, 2, 3, 4, 6, 8, 12, 18, 24, 36 \rbrace$
+
+TODO
 
 ---
 
