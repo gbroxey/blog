@@ -971,7 +971,7 @@ Again the greedy solution is optimal. Here's that again:
 
 ![1341218-33-blank](./images/wip2/1341218-33-filled.svg){:.img.centered}
 
-_Proof._ The sum of $1/t$ over everything except $k, 2k$ is about $0.9/k$, which is worse than the achievable $3/(2k)$. That means we have to use at least one of them. If $2k \in T$, the only other members of $T$ could be $k, 4k, 18k, \frac{9}{2}k$. If we are to use only one of them, $k$ is preferable. The only way to use at least two of them is to use $4k$ and $\frac{9}{2}k$, and this is worse. $\proofqed$
+_Proof._ The sum of $1/t$ over everything except $k, 2k$ is about $1.42/k$, which is worse than the achievable $3/(2k)$. That means we have to use at least one of them. If $2k \in T$, the only other members of $T$ could be $k, 4k, 18k, \frac{9}{2}k$. If we are to use only one of them, $k$ is preferable. The only way to use at least two of them is to use $4k$ and $\frac{9}{2}k$, and this is worse. $\proofqed$
 
 > **Lemma 34.** We have $\tau(\lbrace 1, 3, 4, 12, 18 \rbrace) = \frac{108}{65}$ and so $\max \dinf(A) = \frac{36}{65}$ which is achieved by the greedy solution from a while ago.
 
