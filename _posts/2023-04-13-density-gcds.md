@@ -310,7 +310,7 @@ Well actually, I attempted to use the following conjecture:
 
 Note the similarity to Lemma 5.
 
-It was just too elegant not to try to prove. As of now I haven't seen a proof that works in all cases.
+It was just too elegant not to try to prove. As of now I haven't seen a proof that works in all cases.[^ft_update]
 
 The GCD problem as we saw followed from the $A \perp \mathbb N$ case.  
 The astute reader will notice that, in fact, we proved the conjecture whenever $B$ was the set of divisors of some integer, or more generally whenever we can come up with a set $U$ with disjoint $B$-dilations satisfying $U \times B = \mathbb N$ and $\dnat(U)H(B) = 1$. These have been the easiest cases to prove.
@@ -395,7 +395,10 @@ which completes the proof. $\proofqed$
 [3]: https://en.wikipedia.org/wiki/Divergence_of_the_sum_of_the_reciprocals_of_the_primes
 [4]: https://math.berkeley.edu/~tb65536/index.html
 [5]: http://catb.org/jargon/html/E/exercise--left-as-an.html
+[6]: https://gbroxey.github.io/blog/wip2.html
 
 [^1]: Check this yourself: examine the $p_i$ exponent in the prime factorization of numbers in $n$. If $i \leq j$, it follows from taking the quotient and remainder of the exponent mod $e_i + 1$.
 
 [^2]: Here, $\sigma_0(k!)$ is the number of divisors of $k!$.
+
+[^ft_update]: See [the newest post in this series][6] for a counterexample.

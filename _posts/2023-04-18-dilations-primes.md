@@ -23,7 +23,7 @@ The important conjecture of the previous post was the following:
 \newcommand{\proofqed}{\quad\quad\quad\square}A \perp B$. Then $\dsup(A) \leq H(B)^{-1}$.  
 > When $H(B) = \infty$, the conclusion is $\dsup(A) = 0$.
 
-We proved the conjecture in the case that $B$ was the set of divisors of some integer, which also implied by a limiting argument the case $B = \NN$. Many cases remain unclear.
+We proved the conjecture in the case that $B$ was the set of divisors of some integer, which also implied by a limiting argument the case $B = \NN$. Many cases remain unclear.[^ft_update]
 
 Today we'll prove the conjecture assuming that $H(B) = \infty$ and that the elements of $B$ are pairwise coprime. Pretty clearly the case $B = \PP$ follows.
 
@@ -286,7 +286,11 @@ So just take $n$ large enough and primes $p < q < p(1+\delta)$ will be produced.
 
 ---
 
-Next time we visit density we'll probably be going into one of the finite cases, such as $A \perp \lbrace 1, 2, 3\rbrace$, which require some more careful manual bounding.
+[Next time we visit density][newestpost] we'll probably be going into one of the finite cases, such as $A \perp \lbrace 1, 2, 3\rbrace$, which require some more careful manual bounding.
+
+[newestpost]: https://gbroxey.github.io/blog/wip2.html
 
 
 [^1]: Rigorously, define $n$ independent, set valued random variables $x_1, x_2, \ldots, x_n$ such that $x_i = \lbrace i\rbrace$ with probability $\frac{\varepsilon^2}{2}$ and $x_i = \emptyset$ otherwise. Then define $U_{\leq n} = \bigcup_{i \leq n} x_i$.
+
+[^ft_update]: See [the newest post in this series][newestpost] for a counterexample.

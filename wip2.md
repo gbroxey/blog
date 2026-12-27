@@ -14,6 +14,8 @@ $\newcommand{\NN}{\mathbb N}
 \newcommand{\dinf}{\underline{\mathrm d}}
 \newcommand{\proofqed}{\quad\quad\quad\square}$
 
+**This post is a work in progress, if you got here via a footnote or something feel free to read it. It's going to be done soon now that I streamlined my diagram process.**
+
 This is the third post in a series on density, which is the least popular subject on my blog but perhaps my favorite one to talk about - very unfortunate for everybody. Make sure to read [Density and GCDs][density1] and [Nearly Disjoint Dilations: Primes][density2] first!
 
 Here is the conjecture we continue to contemplate:
