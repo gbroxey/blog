@@ -35,6 +35,7 @@ Also note that $\max \dinf(A) = \max \ldinf(A) = \max \ldsup(A)$ (see [Lemma 25]
 | $\displaystyle \lbrace 1, p, p^5 \rbrace$ | | $>$ | $\displaystyle \frac{p^6+p^4-p^3-p+1}{p^6+p^5+p^4}$ | $\displaystyle \frac{p^5}{p^5+p^4+p+1}$ | Notably first simple case where $\max \dsup \neq \max \dinf$. See [Lemma 26][density3] and surrounding sections. |
 | $\displaystyle \lbrace 1, 2, 32 \rbrace$ | $\displaystyle \frac{32}{49} \approx 0.653$ | $>$ | $\displaystyle \frac{71}{112} \approx 0.634$ | $\displaystyle \frac{32}{51} \approx 0.627$ | Above case, $p = 2$. The comparison of $32/49$ and $32/51$ is cute. |
 | $\displaystyle \lbrace 1, 2, 3 \rbrace$ | $\displaystyle \frac{6}{11} \approx 0.55$ | $>$ | $0.51432\ldots$ | $\displaystyle \frac{1}{2}$ | Constant for $\dsup$ suspected to be irrational, computed by finding all $n_k \leq 2^{28}$ with a computer (see [Lemma 21][density3]). For lower density, see [Lemma 25 and Lemma 30][density3]. | 
+| $\displaystyle \lbrace 1, p, q \rbrace$ for coprime $1 < p < q < p^2$ | | $>$ | At most <br><br>$\displaystyle \frac{1 + p^{-2}}{(1 + p^{-1} + p^{-2})(1 + q^{-1})}$ | $\displaystyle \frac{1}{(1 + p^{-1})(1 + q^{-1})}$ | | 
 | $\displaystyle \lbrace 1, 3, 4, 12, 18 \rbrace$ | $\displaystyle \frac{18}{31} \approx 0.5806$ | $<$ | $\displaystyle 0.581763\ldots$ | $\displaystyle \frac{36}{65}$ | See the bit after [Lemma 32][density3]. First counterexample to Conjecture 1. |
 
 Here is another table, this time with statistics on $A \times B$ which can also be interesting.
