@@ -906,7 +906,47 @@ _Proof._ The proof of Lemma 30 did not depend on the values $2, 3$. It's all the
 
 ## $B = \lbrace 1, 3, 4, 12, 18 \rbrace$, the First Counterexample
 
-todo :)
+The title is a slight spoiler but whatever, that's the main reason why this case is interesting anyways. After all this time, Conjecture 1 will die. It's very sad, but I think it is still interesting to study conditions under which Conjecture 1 still holds, and all of these finite cases are super cool anyways.
+
+Here's what this set $B$ looks like in its natural habitat:
+
+![greedy-1341218](./images/wip2/greedy-1341218.svg){:.img.centered}
+
+This is what we get if we choose elements of $A$ greedily. Probably this will optimize lower density but we would still need to check that. The configuration above leads to a set $A$ with $\dsup(A) = \frac{36}{65} \approx 0.554$, compared to $H(B)^{-1} = \frac{18}{31} \approx 0.5806$.
+
+Here is the first value, $t(9) = 3$, which is an improvement over the greedy way:
+
+![first-improvement-1341218](./images/wip2/first-improvement-1341218.svg){:.img.centered}
+
+In order to show that there exists some $A \perp B$ with $\dsup(A) > H(B)^{-1}$, we just need a few values $t(m_k) \geq k$ as witnesses (see Lemma 22). I'm obviously going to present the ones $m_k$ which are actually the minimal integers with $t(m_k) = k$, but you don't need to prove that for it to suffice for a lower bound on the upper density of $A$. 
+
+To exceed $18/31$, it turns out that we need to compute all the $m_k \leq 864$, which amounts to eleven diagrams. We can avoid some of this though.
+
+> **Lemma 32.** Suppose that there exists a certain sequence (finite or infinite) of witnesses $m_1, m_2, \ldots$ with $t(m_k) \geq k$ for each k, again each not necessarily minimal. We know already by Lemma 22 that there exists some $A \perp B$ with upper density at least 
+> 
+$$\dsup(A) \geq \prod_{p \in \PP_B} \left(1 - p^{-1} \right) \times \left(\frac{1}{m_1} + \frac{1}{m_2} + \ldots\right)$$
+> 
+> and write $\dsup_0$ for the right hand side above. Typically this is easy to calculate, in the case above we're going to use the known greedy algorithm construction.  
+> 
+> Now suppose we produce a few *even better* witnesses $n_{k_1}, n_{k_2}, n_{k_3}, \ldots$ each with $t(n_{k_i}) \geq k_i$. Then we just replace each $m_{k_i}$ with the corresponding $n_{k_i}$, and we get some $A \perp B$ with upper density at least
+> 
+$$\dsup(A) \geq \dsup_0 + \prod_{p \in \PP_B} \left(1 - p^{-1} \right) \times \sum_i \left(\frac{1}{n_{k_i}} - \frac{1}{m_{k_i}}\right)$$
+
+Okay, so for $B = \lbrace 1, 3, 4, 12, 18 \rbrace$, the greedy algorithm produces the sequence $\lbrace m_k \rbrace$ of witnesses
+
+$$1, 2, 16, 27, 32, 54, 256, 432, \ldots$$
+
+Below, you can see some diagrams which show $t(9) \geq 3, t(16) \geq 4, t(128) \geq 7, t(162) \geq 8$.
+
+![witnesses-1341218-1](./images/wip2/witnesses-1341218-1.svg){:.img.centered}
+
+![witnesses-1341218-2](./images/wip2/witnesses-1341218-2.svg){:.img.centered}
+
+Therefore we have some $A \perp \lbrace 1, 3, 4, 12, 18 \rbrace$ such that
+
+$$\begin{align*}\dsup(A) &\geq \frac{36}{65} + \frac{1}{3} \left(\frac{1}{9} - \frac{1}{16} + \frac{1}{16} - \frac{1}{27} + \frac{1}{128} - \frac{1}{256} + \frac{1}{162} - \frac{1}{432}\right) \\ &\geq \frac{2349793}{4043520} \approx 0.5811\end{align*}$$
+
+This exceeds $H(B)^{-1}$ by about $4.8 \times 10^{-4}$. Conjecture 1 is dead.
 
 ---
 
