@@ -975,7 +975,7 @@ _Proof._ The sum of $1/t$ over everything except $k, 2k$ is about $0.9/k$, which
 
 > **Lemma 34.** We have $\tau(\lbrace 1, 3, 4, 12, 18 \rbrace) = \frac{108}{65}$ and so $\max \dinf(A) = \frac{36}{65}$ which is achieved by the greedy solution from a while ago.
 
-_Proof._ Maximize $H(T)$ in each of the displayed chunks according to Lemma 33. $\proofqed$
+_Proof._ Maximize $H(T)$ in each of the displayed chunks according to Lemma 33. $\proofqed$  
 (I simplified the shapes a little bit because the diagram was a little bit busy... but you get the idea.)
 
 ![1341218-34-dissection](./images/wip2/1341218-34-dissection.svg){:.img.centered}
